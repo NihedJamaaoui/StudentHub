@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Palette StudentHub - mode sombre -->
+    <color name="sh_primary">#B4C5FF</color>
+    <color name="sh_on_primary">#002A77</color>
+    <color name="sh_primary_container">#1E3FA6</color>
+    <color name="sh_on_primary_container">#DCE5FF</color>
+    <color name="sh_secondary">#BCC6E2</color>
+    <color name="sh_on_secondary">#263046</color>
+    <color name="sh_secondary_container">#323C55</color>
+    <color name="sh_on_secondary_container">#DCE2F9</color>
+    <color name="sh_tertiary">#7FD8C6</color>
+    <color name="sh_tertiary_container">#005046</color>
+    <color name="sh_on_tertiary_container">#A0F2E1</color>
+    <color name="sh_background">#10131A</color>
+    <color name="sh_surface">#181C24</color>
+    <color name="sh_surface_container">#1F2430</color>
+    <color name="sh_on_surface">#E2E2EA</color>
+    <color name="sh_on_surface_variant">#C3C6D2</color>
+    <color name="sh_outline">#454A56</color>
+    <color name="sh_error">#FFB4AB</color>
+    <color name="sh_on_error">#690005</color>
+
+    <color name="sh_header_start">#1A3C9E</color>
+    <color name="sh_header_end">#2A5FD6</color>
+
+    <color name="sh_card_subjects">#22305A</color>
+    <color name="sh_card_subjects_icon">#B4C5FF</color>
+    <color name="sh_card_tasks">#47301C</color>
+    <color name="sh_card_tasks_icon">#FFB784</color>
+    <color name="sh_card_deadlines">#4A2230</color>
+    <color name="sh_card_deadlines_icon">#FFB1C4</color>
+    <color name="sh_card_profile">#163F38</color>
+    <color name="sh_card_profile_icon">#7FD8C6</color>
+
+    <!-- Surfaces (dialogues, menus...) -->
+    <color name="sh_surface_lowest">#0B0E14</color>
+    <color name="sh_surface_low">#181C24</color>
+    <color name="sh_surface_mid">#1C212B</color>
+    <color name="sh_surface_high">#262B36</color>
+    <color name="sh_surface_highest">#313643</color>
+    <color name="sh_surface_variant">#444955</color>
+    <color name="sh_outline_variant">#3A3F4B</color>
+</resources>

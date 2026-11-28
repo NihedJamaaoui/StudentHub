@@ -1,25 +1,114 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">StudentHub</string>
+    <string name="app_tagline">Ton espace d\'études, bien organisé.</string>
 
+    <!-- Connexion -->
     <string name="login_title">Connexion</string>
+    <string name="login_welcome">Bon retour 👋</string>
+    <string name="login_subtitle">Connecte-toi pour retrouver tes matières.</string>
     <string name="login_button">Se connecter</string>
     <string name="email">Adresse e-mail</string>
     <string name="password">Mot de passe</string>
     <string name="create_account">Créer un compte</string>
+    <string name="no_account">Pas encore de compte ?</string>
+    <string name="have_account">Déjà un compte ?</string>
 
+    <!-- Inscription -->
     <string name="register_title">Créer un compte</string>
+    <string name="register_subtitle">Rejoins StudentHub en quelques secondes.</string>
     <string name="first_name">Prénom</string>
     <string name="last_name">Nom</string>
+    <string name="confirm_password">Confirmer le mot de passe</string>
+    <string name="password_helper">Au moins 6 caractères</string>
     <string name="create_account_button">Créer mon compte</string>
 
+    <!-- Erreurs de saisie -->
+    <string name="error_required">Ce champ est obligatoire</string>
+    <string name="error_email_invalid">Adresse e-mail invalide</string>
+    <string name="error_password_short">Le mot de passe doit contenir au moins 6 caractères</string>
+    <string name="error_password_mismatch">Les mots de passe ne correspondent pas</string>
+    <string name="error_email_used">Cet e-mail est déjà utilisé</string>
+    <string name="error_login_failed">E-mail ou mot de passe incorrect</string>
+    <string name="error_register">Erreur lors de la création du compte</string>
+    <string name="account_created">Compte créé avec succès. Bienvenue !</string>
+
+    <!-- Accueil -->
     <string name="welcome_message">Bienvenue !</string>
+    <string name="greeting">Bonjour, %1$s 👋</string>
+    <string name="dashboard_title">Ton tableau de bord</string>
+    <string name="subjects_followed">matière(s) suivie(s)</string>
+    <string name="quick_access">Accès rapide</string>
+    <string name="see_all">Tout voir</string>
     <string name="my_subjects">Mes matières</string>
     <string name="my_tasks">Mes tâches</string>
     <string name="upcoming_deadlines">Prochaines échéances</string>
     <string name="my_profile">Mon profil</string>
-
     <string name="subjects_placeholder">Aucune matière pour le moment</string>
     <string name="tasks_placeholder">Aucune tâche en cours</string>
     <string name="deadlines_placeholder">Aucune échéance à venir</string>
+    <string name="subjects_count">%1$d matière(s) : %2$s</string>
+    <string name="coming_soon">Bientôt disponible</string>
+    <string name="switch_language">English</string>
+    <string name="change_language">Changer de langue</string>
+    <string name="logout">Se déconnecter</string>
+    <string name="logout_confirm_title">Se déconnecter ?</string>
+    <string name="logout_confirm_message">Tu devras te reconnecter pour accéder à tes matières.</string>
+    <string name="back">Retour</string>
+
+    <plurals name="subjects_count_plural">
+        <item quantity="one">%d matière</item>
+        <item quantity="many">%d matières</item>
+        <item quantity="other">%d matières</item>
+    </plurals>
+
+    <!-- Liste des matières -->
+    <string name="search_subjects">Rechercher une matière</string>
+    <string name="no_subjects_yet">Aucune matière pour le moment</string>
+    <string name="empty_subjects_message">Ajoute les matières que tu suis pour les retrouver facilement ici.</string>
+    <string name="add_first_subject">Ajouter ma première matière</string>
+    <string name="no_results_title">Aucun résultat</string>
+    <string name="no_results_message">Aucune matière ne correspond à « %1$s ».</string>
+
+    <!-- Formulaire matière -->
+    <string name="add_subject_title">Ajouter une matière</string>
+    <string name="edit_subject_title">Modifier la matière</string>
+    <string name="subject_form_intro">Renseigne les informations de la matière.</string>
+    <string name="subject_name">Nom de la matière</string>
+    <string name="subject_code">Code de la matière</string>
+    <string name="teacher_name">Nom de l\'enseignant</string>
+    <string name="subject_description">Description</string>
+    <string name="subject_name_hint">Nom de la matière *</string>
+    <string name="subject_code_hint">Code *</string>
+    <string name="subject_code_helper">Ex. : DEV-MOB</string>
+    <string name="teacher_optional">Enseignant (facultatif)</string>
+    <string name="description_optional">Description (facultatif)</string>
+    <string name="required_fields_note">* Champs obligatoires</string>
+    <string name="add_button">Ajouter</string>
+    <string name="save_button">Enregistrer</string>
+    <string name="edit_button">Modifier</string>
+    <string name="delete_button">Supprimer</string>
+    <string name="cancel">Annuler</string>
+    <string name="error_subject_name_required">Veuillez saisir le nom de la matière.</string>
+    <string name="error_subject_code_required">Veuillez saisir le code de la matière.</string>
+    <string name="error_code_exists">Tu as déjà une matière avec ce code</string>
+    <string name="subject_added_success">Matière ajoutée avec succès.</string>
+    <string name="subject_added_error">Erreur lors de l\'ajout.</string>
+    <string name="subject_updated_success">Matière modifiée avec succès.</string>
+    <string name="subject_updated_error">Erreur lors de la modification.</string>
+    <string name="discard_title">Abandonner les modifications ?</string>
+    <string name="discard_message">Les informations saisies seront perdues.</string>
+    <string name="discard">Abandonner</string>
+    <string name="keep_editing">Continuer</string>
+
+    <!-- Details et suppression -->
+    <string name="subject_details_title">Détails de la matière</string>
+    <string name="teacher_label">Enseignant</string>
+    <string name="no_teacher">Enseignant non précisé</string>
+    <string name="no_description">Aucune description</string>
+    <string name="subject_deleted_success">Matière supprimée avec succès.</string>
+    <string name="subject_deleted_error">Erreur lors de la suppression.</string>
+    <string name="delete_subject_title">Supprimer la matière</string>
+    <string name="delete_subject_message">Voulez-vous vraiment supprimer cette matière ?</string>
+    <string name="delete_subject_message_named">Voulez-vous vraiment supprimer « %1$s » ? Cette action est irréversible.</string>
 </resources>

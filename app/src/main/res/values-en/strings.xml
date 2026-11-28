@@ -1,25 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">StudentHub</string>
+    <string name="app_tagline">Your study space, neatly organized.</string>
 
+    <!-- Login -->
     <string name="login_title">Login</string>
+    <string name="login_welcome">Welcome back 👋</string>
+    <string name="login_subtitle">Sign in to find your subjects.</string>
     <string name="login_button">Sign in</string>
     <string name="email">Email address</string>
     <string name="password">Password</string>
     <string name="create_account">Create an account</string>
+    <string name="no_account">No account yet?</string>
+    <string name="have_account">Already have an account?</string>
 
-    <string name="register_title">Create account</string>
+    <!-- Register -->
+    <string name="register_title">Create an account</string>
+    <string name="register_subtitle">Join StudentHub in a few seconds.</string>
     <string name="first_name">First name</string>
     <string name="last_name">Last name</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="password_helper">At least 6 characters</string>
     <string name="create_account_button">Create my account</string>
 
+    <!-- Input errors -->
+    <string name="error_required">This field is required</string>
+    <string name="error_email_invalid">Invalid email address</string>
+    <string name="error_password_short">The password must contain at least 6 characters</string>
+    <string name="error_password_mismatch">Passwords do not match</string>
+    <string name="error_email_used">This email is already in use</string>
+    <string name="error_login_failed">Incorrect email or password</string>
+    <string name="error_register">Error while creating the account</string>
+    <string name="account_created">Account created successfully. Welcome!</string>
+
+    <!-- Home -->
     <string name="welcome_message">Welcome!</string>
+    <string name="greeting">Hello, %1$s 👋</string>
+    <string name="dashboard_title">Your dashboard</string>
+    <string name="subjects_followed">subject(s) followed</string>
+    <string name="quick_access">Quick access</string>
+    <string name="see_all">See all</string>
     <string name="my_subjects">My subjects</string>
     <string name="my_tasks">My tasks</string>
     <string name="upcoming_deadlines">Upcoming deadlines</string>
     <string name="my_profile">My profile</string>
+    <string name="subjects_placeholder">No subjects yet</string>
+    <string name="tasks_placeholder">No tasks in progress</string>
+    <string name="deadlines_placeholder">No upcoming deadlines</string>
+    <string name="subjects_count">%1$d subject(s): %2$s</string>
+    <string name="coming_soon">Coming soon</string>
+    <string name="switch_language">Français</string>
+    <string name="change_language">Change language</string>
+    <string name="logout">Log out</string>
+    <string name="logout_confirm_title">Log out?</string>
+    <string name="logout_confirm_message">You will need to sign in again to access your subjects.</string>
+    <string name="back">Back</string>
 
-    <string name="subjects_placeholder">No subject yet</string>
-    <string name="tasks_placeholder">No ongoing task</string>
-    <string name="deadlines_placeholder">No upcoming deadline</string>
+    <plurals name="subjects_count_plural">
+        <item quantity="one">%d subject</item>
+        <item quantity="other">%d subjects</item>
+    </plurals>
+
+    <!-- Subjects list -->
+    <string name="search_subjects">Search a subject</string>
+    <string name="no_subjects_yet">No subjects yet</string>
+    <string name="empty_subjects_message">Add the subjects you follow to find them easily here.</string>
+    <string name="add_first_subject">Add my first subject</string>
+    <string name="no_results_title">No results</string>
+    <string name="no_results_message">No subject matches “%1$s”.</string>
+
+    <!-- Subject form -->
+    <string name="add_subject_title">Add a subject</string>
+    <string name="edit_subject_title">Edit subject</string>
+    <string name="subject_form_intro">Fill in the subject information.</string>
+    <string name="subject_name">Subject name</string>
+    <string name="subject_code">Subject code</string>
+    <string name="teacher_name">Teacher name</string>
+    <string name="subject_description">Description</string>
+    <string name="subject_name_hint">Subject name *</string>
+    <string name="subject_code_hint">Code *</string>
+    <string name="subject_code_helper">e.g. DEV-MOB</string>
+    <string name="teacher_optional">Teacher (optional)</string>
+    <string name="description_optional">Description (optional)</string>
+    <string name="required_fields_note">* Required fields</string>
+    <string name="add_button">Add</string>
+    <string name="save_button">Save</string>
+    <string name="edit_button">Edit</string>
+    <string name="delete_button">Delete</string>
+    <string name="cancel">Cancel</string>
+    <string name="error_subject_name_required">Please enter the subject name.</string>
+    <string name="error_subject_code_required">Please enter the subject code.</string>
+    <string name="error_code_exists">You already have a subject with this code</string>
+    <string name="subject_added_success">Subject added successfully.</string>
+    <string name="subject_added_error">Error while adding.</string>
+    <string name="subject_updated_success">Subject updated successfully.</string>
+    <string name="subject_updated_error">Error while updating.</string>
+    <string name="discard_title">Discard changes?</string>
+    <string name="discard_message">The information you entered will be lost.</string>
+    <string name="discard">Discard</string>
+    <string name="keep_editing">Keep editing</string>
+
+    <!-- Details and deletion -->
+    <string name="subject_details_title">Subject details</string>
+    <string name="teacher_label">Teacher</string>
+    <string name="no_teacher">Teacher not specified</string>
+    <string name="no_description">No description</string>
+    <string name="subject_deleted_success">Subject deleted successfully.</string>
+    <string name="subject_deleted_error">Error while deleting.</string>
+    <string name="delete_subject_title">Delete subject</string>
+    <string name="delete_subject_message">Do you really want to delete this subject?</string>
+    <string name="delete_subject_message_named">Do you really want to delete “%1$s”? This cannot be undone.</string>
 </resources>

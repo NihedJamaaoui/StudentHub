@@ -1,9 +1,118 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.StudentHub" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+    <!-- Theme commun (clair et sombre) : les couleurs viennent de colors.xml,
+         qui a une version claire (values) et sombre (values-night). -->
+    <style name="Base.Theme.StudentHub.Common" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/sh_primary</item>
+        <item name="colorOnPrimary">@color/sh_on_primary</item>
+        <item name="colorPrimaryContainer">@color/sh_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/sh_on_primary_container</item>
+        <item name="colorSecondary">@color/sh_secondary</item>
+        <item name="colorOnSecondary">@color/sh_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/sh_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/sh_on_secondary_container</item>
+        <item name="colorTertiary">@color/sh_tertiary</item>
+        <item name="colorTertiaryContainer">@color/sh_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/sh_on_tertiary_container</item>
+        <item name="android:colorBackground">@color/sh_background</item>
+        <item name="colorOnBackground">@color/sh_on_surface</item>
+        <item name="colorSurface">@color/sh_surface</item>
+        <item name="colorOnSurface">@color/sh_on_surface</item>
+        <item name="colorSurfaceVariant">@color/sh_surface_variant</item>
+        <item name="colorOnSurfaceVariant">@color/sh_on_surface_variant</item>
+        <item name="colorSurfaceContainerLowest">@color/sh_surface_lowest</item>
+        <item name="colorSurfaceContainerLow">@color/sh_surface_low</item>
+        <item name="colorSurfaceContainer">@color/sh_surface_mid</item>
+        <item name="colorSurfaceContainerHigh">@color/sh_surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/sh_surface_highest</item>
+        <item name="colorOutline">@color/sh_outline</item>
+        <item name="colorOutlineVariant">@color/sh_outline_variant</item>
+        <item name="colorError">@color/sh_error</item>
+        <item name="colorOnError">@color/sh_on_error</item>
+        <item name="android:windowBackground">@color/sh_background</item>
+
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/sh_background</item>
+
+        <!-- Style par defaut des composants -->
+        <item name="materialButtonStyle">@style/Widget.StudentHub.Button</item>
+        <item name="textInputStyle">@style/Widget.StudentHub.TextInput</item>
+        <item name="materialCardViewStyle">@style/Widget.StudentHub.Card</item>
+        <item name="toolbarStyle">@style/Widget.StudentHub.Toolbar</item>
+    </style>
+
+    <!-- Mode clair : icones sombres dans les barres systeme -->
+    <style name="Base.Theme.StudentHub" parent="Base.Theme.StudentHub.Common">
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
     </style>
 
     <style name="Theme.StudentHub" parent="Base.Theme.StudentHub" />
+
+    <!-- Boutons arrondis, plus hauts et plus lisibles -->
+    <style name="Widget.StudentHub.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <style name="Widget.StudentHub.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <!-- Bouton rouge pour la suppression -->
+    <style name="Widget.StudentHub.Button.Danger" parent="Widget.StudentHub.Button.Outlined">
+        <item name="android:textColor">?attr/colorError</item>
+        <item name="iconTint">?attr/colorError</item>
+        <item name="strokeColor">?attr/colorError</item>
+    </style>
+
+    <style name="Widget.StudentHub.Button.Text" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
+    <!-- Champs de saisie (contour arrondi) -->
+    <style name="Widget.StudentHub.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+        <item name="boxBackgroundColor">?attr/colorSurface</item>
+    </style>
+
+    <!-- Cartes -->
+    <style name="Widget.StudentHub.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">1dp</item>
+        <item name="cardBackgroundColor">?attr/colorSurface</item>
+    </style>
+
+    <!-- Barre du haut -->
+    <style name="Widget.StudentHub.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="titleTextAppearance">@style/TextAppearance.StudentHub.ToolbarTitle</item>
+    </style>
+
+    <style name="TextAppearance.StudentHub.ToolbarTitle" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Textes -->
+    <style name="TextAppearance.StudentHub.Headline" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.StudentHub.SectionTitle" parent="TextAppearance.Material3.TitleMedium">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+
+    <style name="TextAppearance.StudentHub.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
 </resources>

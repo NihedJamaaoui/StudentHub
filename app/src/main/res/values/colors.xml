@@ -2,4 +2,48 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Palette StudentHub (bleu universitaire) - mode clair -->
+    <color name="sh_primary">#1D4ED8</color>
+    <color name="sh_on_primary">#FFFFFF</color>
+    <color name="sh_primary_container">#DCE5FF</color>
+    <color name="sh_on_primary_container">#00174B</color>
+    <color name="sh_secondary">#4F5B76</color>
+    <color name="sh_on_secondary">#FFFFFF</color>
+    <color name="sh_secondary_container">#E3E8F7</color>
+    <color name="sh_on_secondary_container">#0B1730</color>
+    <color name="sh_tertiary">#0E7C6B</color>
+    <color name="sh_tertiary_container">#CCF2EA</color>
+    <color name="sh_on_tertiary_container">#00201B</color>
+    <color name="sh_background">#F6F8FD</color>
+    <color name="sh_surface">#FFFFFF</color>
+    <color name="sh_surface_container">#EEF2FA</color>
+    <color name="sh_on_surface">#191C23</color>
+    <color name="sh_on_surface_variant">#5B6273</color>
+    <color name="sh_outline">#C3C8D4</color>
+    <color name="sh_error">#C62828</color>
+    <color name="sh_on_error">#FFFFFF</color>
+
+    <!-- Degrade de l'en-tete -->
+    <color name="sh_header_start">#1D4ED8</color>
+    <color name="sh_header_end">#3B82F6</color>
+
+    <!-- Couleurs des cartes de l'accueil -->
+    <color name="sh_card_subjects">#DCE5FF</color>
+    <color name="sh_card_subjects_icon">#1D4ED8</color>
+    <color name="sh_card_tasks">#FFE9D6</color>
+    <color name="sh_card_tasks_icon">#C2560C</color>
+    <color name="sh_card_deadlines">#FDE0E6</color>
+    <color name="sh_card_deadlines_icon">#BE1E4A</color>
+    <color name="sh_card_profile">#D6F3EC</color>
+    <color name="sh_card_profile_icon">#0E7C6B</color>
+
+    <!-- Surfaces (dialogues, menus...) -->
+    <color name="sh_surface_lowest">#FFFFFF</color>
+    <color name="sh_surface_low">#F3F5FB</color>
+    <color name="sh_surface_mid">#EEF2FA</color>
+    <color name="sh_surface_high">#E8ECF5</color>
+    <color name="sh_surface_highest">#E2E7F0</color>
+    <color name="sh_surface_variant">#E1E6F2</color>
+    <color name="sh_outline_variant">#D9DEE9</color>
 </resources>
