@@ -41,4 +41,18 @@
     <color name="sh_surface_highest">#313643</color>
     <color name="sh_surface_variant">#444955</color>
     <color name="sh_outline_variant">#3A3F4B</color>
+
+    <!-- Taches (TP 7) : priorites et statuts (texte, fond) -->
+    <color name="sh_priority_low">#8BD69A</color>
+    <color name="sh_priority_low_bg">#1E3A24</color>
+    <color name="sh_priority_medium">#FFC56E</color>
+    <color name="sh_priority_medium_bg">#45330F</color>
+    <color name="sh_priority_high">#FFB4AB</color>
+    <color name="sh_priority_high_bg">#4C1F1D</color>
+    <color name="sh_status_todo">#BCC6E2</color>
+    <color name="sh_status_todo_bg">#323C55</color>
+    <color name="sh_status_progress">#B4C5FF</color>
+    <color name="sh_status_progress_bg">#1E3FA6</color>
+    <color name="sh_status_done">#7FD8C6</color>
+    <color name="sh_status_done_bg">#005046</color>
 </resources>

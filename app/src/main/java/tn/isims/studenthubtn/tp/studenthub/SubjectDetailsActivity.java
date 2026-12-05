@@ -13,6 +13,7 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import tn.isims.studenthubtn.tp.studenthub.dao.SubjectDAO;
+import tn.isims.studenthubtn.tp.studenthub.dao.TaskDAO;
 import tn.isims.studenthubtn.tp.studenthub.model.Subject;
 
 public class SubjectDetailsActivity extends AppCompatActivity {
@@ -20,7 +21,9 @@ public class SubjectDetailsActivity extends AppCompatActivity {
     private SubjectDAO dao;
     private Subject subject;
     private int subjectId;
-    private TextView tvName, tvCode, tvTeacher, tvDescription;
+    private TextView tvName, tvCode, tvTeacher, tvDescription, tvSubjectTasks;
+    private TaskDAO taskDAO;
+    private int taskCount;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -44,6 +47,20 @@ public class SubjectDetailsActivity extends AppCompatActivity {
             startActivity(i);
         });
         findViewById(R.id.btnDelete).setOnClickListener(v -> confirmDelete());
+
+        // Tâches de cette matière (TP 7)
+        taskDAO = new TaskDAO(this);
+        tvSubjectTasks = findViewById(R.id.tvSubjectTasks);
+        findViewById(R.id.btnSubjectSeeTasks).setOnClickListener(v -> {
+            Intent i = new Intent(this, TasksActivity.class);
+            i.putExtra("subject_id", subjectId);
+            startActivity(i);
+        });
+        findViewById(R.id.btnSubjectAddTask).setOnClickListener(v -> {
+            Intent i = new Intent(this, AddTaskActivity.class);
+            i.putExtra("subject_id", subjectId);
+            startActivity(i);
+        });
     }
 
     // Recharge les infos a chaque affichage (par exemple apres une modification)
@@ -68,12 +85,19 @@ public class SubjectDetailsActivity extends AppCompatActivity {
         boolean noDesc = desc == null || desc.trim().isEmpty();
         tvDescription.setText(noDesc ? getString(R.string.no_description) : desc);
         tvDescription.setAlpha(noDesc ? 0.6f : 1f);
+
+        taskCount = taskDAO.countBySubject(subjectId);
+        tvSubjectTasks.setText(taskCount == 0 ? getString(R.string.tasks_placeholder)
+                : getResources().getQuantityString(R.plurals.tasks_count_plural, taskCount, taskCount));
     }
 
     private void confirmDelete() {
         AlertDialog dialog = new MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.delete_subject_title)
-                .setMessage(getString(R.string.delete_subject_message_named, subject.getName()))
+                .setMessage(taskCount == 0
+                        ? getString(R.string.delete_subject_message_named, subject.getName())
+                        : getString(R.string.delete_subject_message_named, subject.getName()) + "\n\n"
+                        + getResources().getQuantityString(R.plurals.delete_subject_tasks_warning, taskCount, taskCount))
                 .setIcon(R.drawable.ic_delete)
                 .setNegativeButton(R.string.cancel, null)
                 .setPositiveButton(R.string.delete_button, (d, w) -> {

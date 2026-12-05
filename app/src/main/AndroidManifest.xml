@@ -43,6 +43,27 @@
             android:name=".SubjectDetailsActivity"
             android:exported="false" />
 
+        <!-- TP 7 : gestion des taches -->
+        <activity
+            android:name=".TasksActivity"
+            android:exported="false" />
+        <activity
+            android:name=".AddTaskActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".EditTaskActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".TaskDetailsActivity"
+            android:exported="false" />
+
+        <!-- Mon profil : gestion du compte -->
+        <activity
+            android:name=".ProfileActivity"
+            android:exported="false" />
+
         <!-- Memorise la langue choisie avec le bouton FR / EN -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"

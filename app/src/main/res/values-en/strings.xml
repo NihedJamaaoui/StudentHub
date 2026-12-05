@@ -110,4 +110,125 @@
     <string name="delete_subject_title">Delete subject</string>
     <string name="delete_subject_message">Do you really want to delete this subject?</string>
     <string name="delete_subject_message_named">Do you really want to delete “%1$s”? This cannot be undone.</string>
+
+    <!-- Tasks (TP 7) -->
+    <string name="new_task">New task</string>
+    <string name="add_task_title">Add a task</string>
+    <string name="edit_task_title">Edit task</string>
+    <string name="task_details_title">Task details</string>
+    <string name="add_task_button">Add the task</string>
+    <string name="task_form_intro">Fill in the task details.</string>
+    <string name="task_title_hint">Task title *</string>
+    <string name="task_subject_label">Subject *</string>
+    <string name="task_choose_subject">Choose a subject</string>
+    <string name="task_due_date_hint">Due date *</string>
+    <string name="task_due_date_label">Due date</string>
+    <string name="task_priority_label">Priority</string>
+    <string name="task_status_label">Status</string>
+    <string name="task_no_due_date">No due date</string>
+    <string name="quick_date_today">Today</string>
+    <string name="quick_date_tomorrow">Tomorrow</string>
+    <string name="quick_date_next_week">In 1 week</string>
+    <string name="priority_low">Low</string>
+    <string name="priority_medium">Medium</string>
+    <string name="priority_high">High</string>
+    <string name="status_todo">To do</string>
+    <string name="status_in_progress">In progress</string>
+    <string name="status_done">Done</string>
+    <string name="status_todo_plural">To do</string>
+    <string name="status_done_plural">Done</string>
+    <string name="filter_all">All</string>
+    <string name="filter_active">Not done</string>
+    <string name="filter_overdue">Overdue</string>
+    <string name="filter_all_subjects">All subjects</string>
+    <string name="clear_filters">Clear filters</string>
+    <string name="search_tasks">Search tasks</string>
+    <string name="sort_by">Sort</string>
+    <string name="sort_due_date">By due date</string>
+    <string name="sort_priority">By priority</string>
+    <string name="sort_recent">Most recent</string>
+    <string name="no_tasks_yet">No tasks yet</string>
+    <string name="empty_tasks_message">Plan your work: presentations, revisions, lab reports…</string>
+    <string name="add_first_task">Add my first task</string>
+    <string name="no_tasks_for_filter">No task matches this filter.</string>
+    <string name="no_tasks_for_query">No task matches “%1$s”.</string>
+    <string name="mark_done">Mark as done</string>
+    <string name="mark_todo">Mark as to do</string>
+    <string name="change_status_for">Status: %1$s. Tap to change</string>
+    <string name="task_overdue_badge">Overdue</string>
+    <string name="due_today">Today</string>
+    <string name="due_tomorrow">Tomorrow</string>
+    <string name="error_task_title_required">Please enter the task title.</string>
+    <string name="error_task_subject_required">Please choose a subject.</string>
+    <string name="error_task_date_required">Please choose a due date.</string>
+    <string name="error_task_date_past">The due date cannot be in the past.</string>
+    <string name="error_form_invalid">Check the fields in red.</string>
+    <string name="task_added_success">The task was added successfully.</string>
+    <string name="task_added_error">Error while adding the task.</string>
+    <string name="task_updated_success">The task was updated successfully.</string>
+    <string name="task_updated_error">Error while updating the task.</string>
+    <string name="task_deleted_success">The task was deleted successfully.</string>
+    <string name="task_deleted_error">Error while deleting the task.</string>
+    <string name="task_status_changed">Status updated: %1$s</string>
+    <string name="task_status_error">Could not change the status.</string>
+    <string name="delete_task_title">Delete task</string>
+    <string name="delete_task_message">Do you really want to delete “%1$s”?</string>
+    <string name="undo">Undo</string>
+    <string name="no_subject_for_task_title">No subject</string>
+    <string name="no_subject_for_task_message">Every task must belong to a subject. Add a subject first.</string>
+    <string name="subject_tasks_title">Tasks for this subject</string>
+    <string name="see_tasks">See tasks</string>
+
+    <!-- My profile: account management -->
+    <string name="profile_summary">Account and security</string>
+    <string name="profile_stats_title">My progress</string>
+    <string name="stat_subjects">Subjects</string>
+    <string name="stat_tasks">Tasks</string>
+    <string name="stat_done">Done</string>
+    <string name="profile_completion">%1$d%% of tasks done</string>
+    <string name="profile_no_tasks">No tasks yet</string>
+    <string name="profile_account_title">My account</string>
+    <string name="profile_edit_name">Edit my name</string>
+    <string name="profile_edit_name_hint">Displayed first and last name</string>
+    <string name="profile_change_password">Change password</string>
+    <string name="profile_change_password_hint">Your current password is required</string>
+    <string name="profile_logout_hint">Sign out on this phone</string>
+    <string name="profile_danger_title">Danger zone</string>
+    <string name="profile_delete_account">Delete my account</string>
+    <string name="profile_delete_account_hint">Also deletes your subjects and tasks</string>
+    <string name="profile_name_updated">Name updated successfully.</string>
+    <string name="current_password">Current password</string>
+    <string name="new_password">New password</string>
+    <string name="error_current_password">Wrong password</string>
+    <string name="error_password_same">The new password must be different</string>
+    <string name="password_updated">Password changed successfully.</string>
+    <string name="delete_account_title">Delete my account?</string>
+    <string name="delete_account_message">Your account, subjects and tasks will be permanently deleted. Enter your password to confirm.</string>
+    <string name="delete_account_button">Delete</string>
+    <string name="account_deleted">Your account has been deleted.</string>
+
+    <plurals name="tasks_count_plural">
+        <item quantity="one">%d task</item>
+        <item quantity="other">%d tasks</item>
+    </plurals>
+    <plurals name="tasks_active_summary">
+        <item quantity="one">%d task to finish</item>
+        <item quantity="other">%d tasks to finish</item>
+    </plurals>
+    <plurals name="tasks_overdue_summary">
+        <item quantity="one">%d overdue task</item>
+        <item quantity="other">%d overdue tasks</item>
+    </plurals>
+    <plurals name="due_in_days">
+        <item quantity="one">In %d day</item>
+        <item quantity="other">In %d days</item>
+    </plurals>
+    <plurals name="overdue_days">
+        <item quantity="one">%d day overdue</item>
+        <item quantity="other">%d days overdue</item>
+    </plurals>
+    <plurals name="delete_subject_tasks_warning">
+        <item quantity="one">The task linked to this subject will also be deleted.</item>
+        <item quantity="other">The %d tasks linked to this subject will also be deleted.</item>
+    </plurals>
 </resources>

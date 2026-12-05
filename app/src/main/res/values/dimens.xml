@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Contour rouge des taches en retard -->
+    <dimen name="task_overdue_stroke">1.5dp</dimen>
+</resources>

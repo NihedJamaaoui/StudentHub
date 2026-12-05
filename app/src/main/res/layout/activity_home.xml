@@ -253,9 +253,10 @@
                             android:textAppearance="@style/TextAppearance.StudentHub.SectionTitle" />
 
                         <TextView
+                            android:id="@+id/tvTasksSummary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/coming_soon"
+                            android:text="@string/tasks_placeholder"
                             android:textAppearance="@style/TextAppearance.StudentHub.Body" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -307,9 +308,12 @@
                             android:textAppearance="@style/TextAppearance.StudentHub.SectionTitle" />
 
                         <TextView
+                            android:id="@+id/tvDeadlinesSummary"
+                            android:ellipsize="end"
+                            android:maxLines="2"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/coming_soon"
+                            android:text="@string/deadlines_placeholder"
                             android:textAppearance="@style/TextAppearance.StudentHub.Body" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -353,12 +357,50 @@
                             android:textAppearance="@style/TextAppearance.StudentHub.SectionTitle" />
 
                         <TextView
+                            android:id="@+id/tvProfileSummary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="@string/coming_soon"
+                            android:text="@string/profile_summary"
                             android:textAppearance="@style/TextAppearance.StudentHub.Body" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- ===== Prochaines echeances (taches non terminees les plus proches) ===== -->
+            <LinearLayout
+                android:id="@+id/layoutUpcoming"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/upcoming_deadlines"
+                        android:textAppearance="@style/TextAppearance.StudentHub.SectionTitle" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSeeAllTasks"
+                        style="@style/Widget.StudentHub.Button.Text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/see_all" />
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvUpcomingTasks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:nestedScrollingEnabled="false" />
             </LinearLayout>
 
             <!-- ===== Mes matieres (apercu) ===== -->

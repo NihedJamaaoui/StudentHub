@@ -18,11 +18,15 @@ import java.util.List;
 import java.util.Locale;
 
 import tn.isims.studenthubtn.tp.studenthub.adapter.SubjectAdapter;
+import tn.isims.studenthubtn.tp.studenthub.adapter.TaskAdapter;
+import tn.isims.studenthubtn.tp.studenthub.dao.TaskDAO;
 import tn.isims.studenthubtn.tp.studenthub.dao.SubjectDAO;
 import tn.isims.studenthubtn.tp.studenthub.dao.UserDAO;
 import tn.isims.studenthubtn.tp.studenthub.model.Subject;
+import tn.isims.studenthubtn.tp.studenthub.model.Task;
 import tn.isims.studenthubtn.tp.studenthub.model.User;
 import tn.isims.studenthubtn.tp.studenthub.utils.SessionManager;
+import tn.isims.studenthubtn.tp.studenthub.utils.TaskUi;
 import tn.isims.studenthubtn.tp.studenthub.utils.UiUtils;
 
 public class HomeActivity extends AppCompatActivity {
@@ -32,8 +36,10 @@ public class HomeActivity extends AppCompatActivity {
     private SessionManager session;
     private SubjectDAO subjectDAO;
     private SubjectAdapter recentAdapter;
-    private TextView tvSubjectsCount, tvSubjectsSummary;
-    private View cardHomeEmpty, btnSeeAll;
+    private TextView tvSubjectsCount, tvSubjectsSummary, tvTasksSummary, tvDeadlinesSummary;
+    private View cardHomeEmpty, btnSeeAll, layoutUpcoming;
+    private TaskDAO taskDAO;
+    private TaskAdapter upcomingAdapter;
     private int userId;
 
     @Override
@@ -50,6 +56,7 @@ public class HomeActivity extends AppCompatActivity {
 
         setContentView(R.layout.activity_home);
         subjectDAO = new SubjectDAO(this);
+        taskDAO = new TaskDAO(this);
 
         // ----- En-tete : avatar, salutation, date -----
         TextView tvAvatar = findViewById(R.id.tvAvatar);
@@ -78,9 +85,34 @@ public class HomeActivity extends AppCompatActivity {
         // ----- Acces rapide -----
         findViewById(R.id.cardSubjects).setOnClickListener(v -> openSubjects());
         btnSeeAll.setOnClickListener(v -> openSubjects());
-        findViewById(R.id.cardTasks).setOnClickListener(this::showComingSoon);
-        findViewById(R.id.cardDeadlines).setOnClickListener(this::showComingSoon);
-        findViewById(R.id.cardProfile).setOnClickListener(this::showComingSoon);
+        findViewById(R.id.cardTasks).setOnClickListener(v -> openTasks(null));
+        findViewById(R.id.cardDeadlines).setOnClickListener(v -> openTasks("ACTIVE"));
+        findViewById(R.id.cardProfile).setOnClickListener(v ->
+                startActivity(new Intent(this, ProfileActivity.class)));
+        findViewById(R.id.btnSeeAllTasks).setOnClickListener(v -> openTasks("ACTIVE"));
+        tvTasksSummary = findViewById(R.id.tvTasksSummary);
+        tvDeadlinesSummary = findViewById(R.id.tvDeadlinesSummary);
+        layoutUpcoming = findViewById(R.id.layoutUpcoming);
+
+        // ----- Prochaines echeances (3 taches non terminees les plus proches) -----
+        RecyclerView rvTasks = findViewById(R.id.rvUpcomingTasks);
+        rvTasks.setLayoutManager(new LinearLayoutManager(this));
+        upcomingAdapter = new TaskAdapter(new TaskAdapter.Listener() {
+            @Override public void onClick(Task t) {
+                Intent i = new Intent(HomeActivity.this, TaskDetailsActivity.class);
+                i.putExtra("task_id", t.getId());
+                startActivity(i);
+            }
+            @Override public void onToggleDone(Task t) {
+                taskDAO.updateStatus(t.getId(), userId, t.isDone() ? Task.STATUS_TODO : Task.STATUS_DONE);
+                Snackbar.make(rvTasks, getString(R.string.task_status_changed, TaskUi.statusLabel(
+                        HomeActivity.this, t.isDone() ? Task.STATUS_TODO : Task.STATUS_DONE)),
+                        Snackbar.LENGTH_SHORT).show();
+                onResume();
+            }
+            @Override public void onStatusClick(Task t, View anchor) { onClick(t); }
+        });
+        rvTasks.setAdapter(upcomingAdapter);
 
         // ----- Apercu des matieres -----
         RecyclerView rv = findViewById(R.id.rvRecentSubjects);
@@ -110,6 +142,34 @@ public class HomeActivity extends AppCompatActivity {
         recentAdapter.setItems(subjects.subList(0, Math.min(RECENT_MAX, count)));
         cardHomeEmpty.setVisibility(count == 0 ? View.VISIBLE : View.GONE);
         btnSeeAll.setVisibility(count == 0 ? View.GONE : View.VISIBLE);
+
+        refreshTasks();
+    }
+
+    /** Résumé des tâches sur l'accueil : à faire, en retard et prochaine échéance. */
+    private void refreshTasks() {
+        String today = TaskUi.todayIso();
+        int[] c = taskDAO.countByStatus(userId);
+        int active = c[0] + c[1];
+        int overdue = taskDAO.countOverdue(userId, today);
+
+        if (c[0] + c[1] + c[2] == 0) tvTasksSummary.setText(R.string.tasks_placeholder);
+        else if (overdue > 0) tvTasksSummary.setText(
+                getResources().getQuantityString(R.plurals.tasks_overdue_summary, overdue, overdue));
+        else tvTasksSummary.setText(
+                getResources().getQuantityString(R.plurals.tasks_active_summary, active, active));
+
+        List<Task> upcoming = taskDAO.findUpcoming(userId, today, 3);
+        tvDeadlinesSummary.setText(upcoming.isEmpty() ? getString(R.string.deadlines_placeholder)
+                : TaskUi.relative(this, upcoming.get(0).getDueDate()) + " · " + upcoming.get(0).getTitle());
+        upcomingAdapter.setItems(upcoming);
+        layoutUpcoming.setVisibility(upcoming.isEmpty() ? View.GONE : View.VISIBLE);
+    }
+
+    private void openTasks(String filter) {
+        Intent i = new Intent(this, TasksActivity.class);
+        if (filter != null) i.putExtra("filter", filter);
+        startActivity(i);
     }
 
     private void openSubjects() {
@@ -118,10 +178,6 @@ public class HomeActivity extends AppCompatActivity {
 
     private void openAddSubject() {
         startActivity(new Intent(this, AddSubjectActivity.class));
-    }
-
-    private void showComingSoon(View anchor) {
-        Snackbar.make(anchor, R.string.coming_soon, Snackbar.LENGTH_SHORT).show();
     }
 
     private void confirmLogout() {

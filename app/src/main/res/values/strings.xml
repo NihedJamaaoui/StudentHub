@@ -111,4 +111,131 @@
     <string name="delete_subject_title">Supprimer la matière</string>
     <string name="delete_subject_message">Voulez-vous vraiment supprimer cette matière ?</string>
     <string name="delete_subject_message_named">Voulez-vous vraiment supprimer « %1$s » ? Cette action est irréversible.</string>
+
+    <!-- Tâches (TP 7) -->
+    <string name="new_task">Nouvelle tâche</string>
+    <string name="add_task_title">Ajouter une tâche</string>
+    <string name="edit_task_title">Modifier la tâche</string>
+    <string name="task_details_title">Détails de la tâche</string>
+    <string name="add_task_button">Ajouter la tâche</string>
+    <string name="task_form_intro">Renseigne les informations de la tâche.</string>
+    <string name="task_title_hint">Titre de la tâche *</string>
+    <string name="task_subject_label">Matière *</string>
+    <string name="task_choose_subject">Choisir une matière</string>
+    <string name="task_due_date_hint">Date limite *</string>
+    <string name="task_due_date_label">Date limite</string>
+    <string name="task_priority_label">Priorité</string>
+    <string name="task_status_label">Statut</string>
+    <string name="task_no_due_date">Pas de date limite</string>
+    <string name="quick_date_today">Aujourd\'hui</string>
+    <string name="quick_date_tomorrow">Demain</string>
+    <string name="quick_date_next_week">Dans 1 semaine</string>
+    <string name="priority_low">Faible</string>
+    <string name="priority_medium">Moyenne</string>
+    <string name="priority_high">Élevée</string>
+    <string name="status_todo">À faire</string>
+    <string name="status_in_progress">En cours</string>
+    <string name="status_done">Terminée</string>
+    <string name="status_todo_plural">À faire</string>
+    <string name="status_done_plural">Terminées</string>
+    <string name="filter_all">Toutes</string>
+    <string name="filter_active">Non terminées</string>
+    <string name="filter_overdue">En retard</string>
+    <string name="filter_all_subjects">Toutes les matières</string>
+    <string name="clear_filters">Effacer les filtres</string>
+    <string name="search_tasks">Rechercher une tâche</string>
+    <string name="sort_by">Trier</string>
+    <string name="sort_due_date">Par date limite</string>
+    <string name="sort_priority">Par priorité</string>
+    <string name="sort_recent">Les plus récentes</string>
+    <string name="no_tasks_yet">Aucune tâche pour le moment</string>
+    <string name="empty_tasks_message">Planifie ton travail : exposés, révisions, comptes rendus de TP…</string>
+    <string name="add_first_task">Ajouter ma première tâche</string>
+    <string name="no_tasks_for_filter">Aucune tâche ne correspond à ce filtre.</string>
+    <string name="no_tasks_for_query">Aucune tâche ne correspond à « %1$s ».</string>
+    <string name="mark_done">Marquer comme terminée</string>
+    <string name="mark_todo">Marquer comme à faire</string>
+    <string name="change_status_for">Statut : %1$s. Appuyer pour le changer</string>
+    <string name="task_overdue_badge">En retard</string>
+    <string name="due_today">Aujourd\'hui</string>
+    <string name="due_tomorrow">Demain</string>
+    <string name="error_task_title_required">Veuillez saisir le titre de la tâche.</string>
+    <string name="error_task_subject_required">Veuillez choisir une matière.</string>
+    <string name="error_task_date_required">Veuillez choisir une date limite.</string>
+    <string name="error_task_date_past">La date limite ne peut pas être passée.</string>
+    <string name="error_form_invalid">Vérifie les champs en rouge.</string>
+    <string name="task_added_success">La tâche a été ajoutée avec succès.</string>
+    <string name="task_added_error">Erreur lors de l\'ajout de la tâche.</string>
+    <string name="task_updated_success">La tâche a été modifiée avec succès.</string>
+    <string name="task_updated_error">Erreur lors de la modification de la tâche.</string>
+    <string name="task_deleted_success">La tâche a été supprimée avec succès.</string>
+    <string name="task_deleted_error">Erreur lors de la suppression de la tâche.</string>
+    <string name="task_status_changed">Statut mis à jour : %1$s</string>
+    <string name="task_status_error">Impossible de changer le statut.</string>
+    <string name="delete_task_title">Supprimer la tâche</string>
+    <string name="delete_task_message">Voulez-vous vraiment supprimer « %1$s » ?</string>
+    <string name="undo">Annuler</string>
+    <string name="no_subject_for_task_title">Aucune matière</string>
+    <string name="no_subject_for_task_message">Chaque tâche doit être liée à une matière. Ajoute d\'abord une matière.</string>
+    <string name="subject_tasks_title">Tâches de cette matière</string>
+    <string name="see_tasks">Voir les tâches</string>
+
+    <!-- Mon profil : gestion du compte -->
+    <string name="profile_summary">Compte et sécurité</string>
+    <string name="profile_stats_title">Mon avancement</string>
+    <string name="stat_subjects">Matières</string>
+    <string name="stat_tasks">Tâches</string>
+    <string name="stat_done">Terminées</string>
+    <string name="profile_completion">%1$d %% des tâches terminées</string>
+    <string name="profile_no_tasks">Aucune tâche pour le moment</string>
+    <string name="profile_account_title">Mon compte</string>
+    <string name="profile_edit_name">Modifier mon nom</string>
+    <string name="profile_edit_name_hint">Prénom et nom affichés</string>
+    <string name="profile_change_password">Changer le mot de passe</string>
+    <string name="profile_change_password_hint">L\'ancien mot de passe est demandé</string>
+    <string name="profile_logout_hint">Fermer la session sur ce téléphone</string>
+    <string name="profile_danger_title">Zone sensible</string>
+    <string name="profile_delete_account">Supprimer mon compte</string>
+    <string name="profile_delete_account_hint">Supprime aussi tes matières et tes tâches</string>
+    <string name="profile_name_updated">Nom modifié avec succès.</string>
+    <string name="current_password">Mot de passe actuel</string>
+    <string name="new_password">Nouveau mot de passe</string>
+    <string name="error_current_password">Mot de passe incorrect</string>
+    <string name="error_password_same">Le nouveau mot de passe doit être différent de l\'ancien</string>
+    <string name="password_updated">Mot de passe modifié avec succès.</string>
+    <string name="delete_account_title">Supprimer mon compte ?</string>
+    <string name="delete_account_message">Ton compte, tes matières et tes tâches seront supprimés définitivement. Saisis ton mot de passe pour confirmer.</string>
+    <string name="delete_account_button">Supprimer</string>
+    <string name="account_deleted">Ton compte a été supprimé.</string>
+
+    <plurals name="tasks_count_plural">
+        <item quantity="one">%d tâche</item>
+        <item quantity="many">%d tâches</item>
+        <item quantity="other">%d tâches</item>
+    </plurals>
+    <plurals name="tasks_active_summary">
+        <item quantity="one">%d tâche à terminer</item>
+        <item quantity="many">%d tâches à terminer</item>
+        <item quantity="other">%d tâches à terminer</item>
+    </plurals>
+    <plurals name="tasks_overdue_summary">
+        <item quantity="one">%d tâche en retard</item>
+        <item quantity="many">%d tâches en retard</item>
+        <item quantity="other">%d tâches en retard</item>
+    </plurals>
+    <plurals name="due_in_days">
+        <item quantity="one">Dans %d jour</item>
+        <item quantity="many">Dans %d jours</item>
+        <item quantity="other">Dans %d jours</item>
+    </plurals>
+    <plurals name="overdue_days">
+        <item quantity="one">En retard de %d jour</item>
+        <item quantity="many">En retard de %d jours</item>
+        <item quantity="other">En retard de %d jours</item>
+    </plurals>
+    <plurals name="delete_subject_tasks_warning">
+        <item quantity="one">La tâche liée à cette matière sera aussi supprimée.</item>
+        <item quantity="many">Les %d tâches liées à cette matière seront aussi supprimées.</item>
+        <item quantity="other">Les %d tâches liées à cette matière seront aussi supprimées.</item>
+    </plurals>
 </resources>
