@@ -7,7 +7,14 @@ import android.database.sqlite.SQLiteOpenHelper;
 public class DatabaseHelper extends SQLiteOpenHelper {
 
     private static final String DB_NAME = "studenthub.db";
-    private static final int DB_VERSION = 1;
+
+    /*
+     * Historique des versions :
+     *  1 -> tables users et subjects (TP 5 et 6)
+     *  2 -> ajout de la table tasks (TP 7)
+     * Augmenter la version fait appeler onUpgrade() sur les téléphones qui ont déjà la base.
+     */
+    private static final int DB_VERSION = 2;
 
     // ----- Table users -----
     public static final String TABLE_USERS = "users";
@@ -45,20 +52,72 @@ public class DatabaseHelper extends SQLiteOpenHelper {
                     "FOREIGN KEY(" + COL_SUB_USER_ID + ") REFERENCES " +
                     TABLE_USERS + "(" + COL_USER_ID + ") ON DELETE CASCADE)";
 
+    // ----- Table tasks (TP 7) -----
+    public static final String TABLE_TASKS = "tasks";
+    public static final String COL_TASK_ID = "id";
+    public static final String COL_TASK_TITLE = "title";
+    public static final String COL_TASK_DESC = "description";
+    public static final String COL_TASK_DUE_DATE = "due_date";
+    public static final String COL_TASK_PRIORITY = "priority";
+    public static final String COL_TASK_STATUS = "status";
+    public static final String COL_TASK_SUBJECT_ID = "subject_id";
+    public static final String COL_TASK_USER_ID = "user_id";
+
+    private static final String CREATE_TABLE_TASKS =
+            "CREATE TABLE IF NOT EXISTS " + TABLE_TASKS + " (" +
+                    COL_TASK_ID + " INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                    COL_TASK_TITLE + " TEXT NOT NULL, " +
+                    COL_TASK_DESC + " TEXT, " +
+                    COL_TASK_DUE_DATE + " TEXT, " +
+                    COL_TASK_PRIORITY + " TEXT, " +
+                    COL_TASK_STATUS + " TEXT, " +
+                    COL_TASK_SUBJECT_ID + " INTEGER NOT NULL, " +
+                    COL_TASK_USER_ID + " INTEGER NOT NULL, " +
+                    // Supprimer une matière (ou un compte) supprime aussi ses tâches
+                    "FOREIGN KEY(" + COL_TASK_SUBJECT_ID + ") REFERENCES " +
+                    TABLE_SUBJECTS + "(" + COL_SUB_ID + ") ON DELETE CASCADE, " +
+                    "FOREIGN KEY(" + COL_TASK_USER_ID + ") REFERENCES " +
+                    TABLE_USERS + "(" + COL_USER_ID + ") ON DELETE CASCADE)";
+
+    // Index : accélère « toutes les tâches d'un utilisateur » et « d'une matière »
+    private static final String CREATE_INDEX_TASKS_USER =
+            "CREATE INDEX IF NOT EXISTS idx_tasks_user ON " + TABLE_TASKS + "(" + COL_TASK_USER_ID + ")";
+    private static final String CREATE_INDEX_TASKS_SUBJECT =
+            "CREATE INDEX IF NOT EXISTS idx_tasks_subject ON " + TABLE_TASKS + "(" + COL_TASK_SUBJECT_ID + ")";
+
     public DatabaseHelper(Context context) {
         super(context, DB_NAME, null, DB_VERSION);
+    }
+
+    /** Active les clés étrangères : sans cela, SQLite ignore les ON DELETE CASCADE. */
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        super.onConfigure(db);
+        db.setForeignKeyConstraintsEnabled(true);
     }
 
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL(CREATE_TABLE_USERS);
         db.execSQL(CREATE_TABLE_SUBJECTS);
+        createTasksTable(db);
     }
 
+    /**
+     * Mise à jour SANS perte de données : on n'efface plus les tables users et subjects,
+     * on ajoute seulement ce qui manque, version par version.
+     */
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_SUBJECTS);
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_USERS);
-        onCreate(db);
+        if (oldVersion < 2) {
+            createTasksTable(db);
+        }
+        // Les prochaines versions s'ajouteront ici : if (oldVersion < 3) { ... }
+    }
+
+    private void createTasksTable(SQLiteDatabase db) {
+        db.execSQL(CREATE_TABLE_TASKS);
+        db.execSQL(CREATE_INDEX_TASKS_USER);
+        db.execSQL(CREATE_INDEX_TASKS_SUBJECT);
     }
 }
