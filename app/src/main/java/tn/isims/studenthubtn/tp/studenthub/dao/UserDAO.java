@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteDatabase;
 
 import tn.isims.studenthubtn.tp.studenthub.db.DatabaseHelper;
 import tn.isims.studenthubtn.tp.studenthub.model.User;
+import tn.isims.studenthubtn.tp.studenthub.utils.PasswordUtils;
 
 public class UserDAO {
     private final DatabaseHelper helper;
@@ -33,19 +34,23 @@ public class UserDAO {
         v.put(DatabaseHelper.COL_USER_NOM, u.getNom());
         v.put(DatabaseHelper.COL_USER_PRENOM, u.getPrenom());
         v.put(DatabaseHelper.COL_USER_EMAIL, u.getEmail());
-        v.put(DatabaseHelper.COL_USER_PASSWORD, u.getPassword());
+        v.put(DatabaseHelper.COL_USER_PASSWORD, PasswordUtils.hash(u.getPassword()));
         return helper.getWritableDatabase().insert(DatabaseHelper.TABLE_USERS, null, v);
     }
 
-    // Connexion : retourne l'utilisateur, ou null si incorrect
+    // Connexion : retourne l'utilisateur, ou null si incorrect.
+    // Le mot de passe n'est plus comparé dans la requête SQL : il est vérifié avec son empreinte.
     public User login(String email, String password) {
         SQLiteDatabase db = helper.getReadableDatabase();
         Cursor c = db.query(DatabaseHelper.TABLE_USERS, null,
-                DatabaseHelper.COL_USER_EMAIL + " = ? COLLATE NOCASE AND "
-                        + DatabaseHelper.COL_USER_PASSWORD + " = ?",
-                new String[]{email, password}, null, null, null);
+                DatabaseHelper.COL_USER_EMAIL + " = ? COLLATE NOCASE",
+                new String[]{email}, null, null, null);
         User u = c.moveToFirst() ? cursorToUser(c) : null;
         c.close();
+        if (u == null || !PasswordUtils.verify(password, u.getPassword())) return null;
+
+        // Ancien compte avec mot de passe en clair : on le protège maintenant
+        if (!PasswordUtils.isHashed(u.getPassword())) updatePassword(u.getId(), password);
         return u;
     }
 
@@ -67,5 +72,34 @@ public class UserDAO {
                 c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COL_USER_PRENOM)),
                 c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COL_USER_EMAIL)),
                 c.getString(c.getColumnIndexOrThrow(DatabaseHelper.COL_USER_PASSWORD)));
+    }
+
+    // ===================== Gestion du compte (Mon profil) =====================
+
+    /** Vérifie le mot de passe actuel (avant un changement de mot de passe ou une suppression). */
+    public boolean checkPassword(int userId, String password) {
+        User u = findById(userId);
+        return u != null && PasswordUtils.verify(password, u.getPassword());
+    }
+
+    public boolean updateName(int userId, String nom, String prenom) {
+        ContentValues v = new ContentValues();
+        v.put(DatabaseHelper.COL_USER_NOM, nom);
+        v.put(DatabaseHelper.COL_USER_PRENOM, prenom);
+        return helper.getWritableDatabase().update(DatabaseHelper.TABLE_USERS, v,
+                DatabaseHelper.COL_USER_ID + " = ?", new String[]{String.valueOf(userId)}) > 0;
+    }
+
+    public boolean updatePassword(int userId, String newPassword) {
+        ContentValues v = new ContentValues();
+        v.put(DatabaseHelper.COL_USER_PASSWORD, PasswordUtils.hash(newPassword));
+        return helper.getWritableDatabase().update(DatabaseHelper.TABLE_USERS, v,
+                DatabaseHelper.COL_USER_ID + " = ?", new String[]{String.valueOf(userId)}) > 0;
+    }
+
+    /** Supprime le compte : ses matières et ses tâches partent avec lui (ON DELETE CASCADE). */
+    public boolean delete(int userId) {
+        return helper.getWritableDatabase().delete(DatabaseHelper.TABLE_USERS,
+                DatabaseHelper.COL_USER_ID + " = ?", new String[]{String.valueOf(userId)}) > 0;
     }
 }
