@@ -23,8 +23,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.chip.Chip;
-import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.snackbar.Snackbar;
@@ -38,20 +37,23 @@ import tn.isims.studenthubtn.tp.studenthub.dao.SubjectDAO;
 import tn.isims.studenthubtn.tp.studenthub.dao.TaskDAO;
 import tn.isims.studenthubtn.tp.studenthub.model.Subject;
 import tn.isims.studenthubtn.tp.studenthub.model.Task;
+import tn.isims.studenthubtn.tp.studenthub.utils.BottomNav;
 import tn.isims.studenthubtn.tp.studenthub.utils.SessionManager;
+import tn.isims.studenthubtn.tp.studenthub.utils.TaskStatusMenu;
 import tn.isims.studenthubtn.tp.studenthub.utils.TaskUi;
 
 /**
  * Liste des tâches de l'utilisateur connecté (Exercice 5) avec :
- * changement de statut depuis la liste (Ex. 7), suppression confirmée (Ex. 8),
- * filtres par statut et par matière, tri, tâches en retard et compteurs (Bonus 1 à 5).
+ * changement de statut par la liste déroulante (Ex. 7), suppression confirmée (Ex. 8),
+ * tri, tâches en retard, et 4 cadres-compteurs qui servent aussi de filtres (Bonus 1 à 5).
+ * Le cadre choisi devient plus foncé ; le toucher à nouveau affiche toutes les tâches.
  *
- * Extras facultatifs : « filter » (ALL, ACTIVE, TODO, IN_PROGRESS, DONE, OVERDUE)
+ * Extras facultatifs : « filter » (TODO, IN_PROGRESS, DONE, OVERDUE)
  * et « subject_id » (afficher seulement les tâches d'une matière).
  */
 public class TasksActivity extends AppCompatActivity implements TaskAdapter.Listener {
 
-    private static final String F_ALL = "ALL", F_ACTIVE = "ACTIVE", F_OVERDUE = "OVERDUE";
+    private static final String F_ALL = "ALL", F_OVERDUE = "OVERDUE";
 
     private TaskDAO dao;
     private TaskAdapter adapter;
@@ -68,10 +70,17 @@ public class TasksActivity extends AppCompatActivity implements TaskAdapter.List
     private RecyclerView recycler;
     private View layoutEmpty, coordinator;
     private TextView tvEmpty, tvEmptyMessage, tvCountTodo, tvCountProgress, tvCountDone, tvCountOverdue;
+    // Les 4 cadres-filtres : statut, cadre, chiffre, libellé, couleur claire, couleur foncée
+    private final String[] cardFilters = {Task.STATUS_TODO, Task.STATUS_IN_PROGRESS, Task.STATUS_DONE, F_OVERDUE};
+    private MaterialCardView[] cards;
+    private TextView[] cardCounts, cardLabels;
+    private static final int[][] CARD_COLORS = {
+            {R.color.sh_status_todo_bg, R.color.sh_status_todo},
+            {R.color.sh_status_progress_bg, R.color.sh_status_progress},
+            {R.color.sh_status_done_bg, R.color.sh_status_done},
+            {R.color.sh_priority_high_bg, R.color.sh_priority_high}};
     private ImageView ivEmpty;
     private com.google.android.material.button.MaterialButton btnEmptyAction;
-    private ChipGroup chipGroupStatus;
-    private Chip chipSubject;
     private ExtendedFloatingActionButton fab;
 
     @Override
@@ -91,13 +100,16 @@ public class TasksActivity extends AppCompatActivity implements TaskAdapter.List
         tvEmptyMessage = findViewById(R.id.tvEmptyMessage);
         ivEmpty = findViewById(R.id.ivEmpty);
         btnEmptyAction = findViewById(R.id.btnEmptyAction);
-        chipGroupStatus = findViewById(R.id.chipGroupStatus);
-        chipSubject = findViewById(R.id.chipSubjectFilter);
         fab = findViewById(R.id.fabAddTask);
         tvCountTodo = findViewById(R.id.tvCountTodo);
         tvCountProgress = findViewById(R.id.tvCountProgress);
         tvCountDone = findViewById(R.id.tvCountDone);
         tvCountOverdue = findViewById(R.id.tvCountOverdue);
+        cards = new MaterialCardView[]{findViewById(R.id.statTodo), findViewById(R.id.statProgress),
+                findViewById(R.id.statDone), findViewById(R.id.statOverdue)};
+        cardCounts = new TextView[]{tvCountTodo, tvCountProgress, tvCountDone, tvCountOverdue};
+        cardLabels = new TextView[]{findViewById(R.id.tvLabelTodo), findViewById(R.id.tvLabelProgress),
+                findViewById(R.id.tvLabelDone), findViewById(R.id.tvLabelOverdue)};
 
         adapter = new TaskAdapter(this);
         recycler.setLayoutManager(new LinearLayoutManager(this));
@@ -115,27 +127,26 @@ public class TasksActivity extends AppCompatActivity implements TaskAdapter.List
         // ----- Filtres reçus (depuis l'accueil ou le détail d'une matière) -----
         String f = getIntent().getStringExtra("filter");
         if (f != null) statusFilter = f;
+        if (!F_OVERDUE.equals(statusFilter) && !Task.STATUS_TODO.equals(statusFilter)
+                && !Task.STATUS_IN_PROGRESS.equals(statusFilter) && !Task.STATUS_DONE.equals(statusFilter)) {
+            statusFilter = F_ALL;
+        }
         subjectFilter = getIntent().getIntExtra("subject_id", -1);
         if (subjectFilter != -1) {
             Subject s = new SubjectDAO(this).findById(subjectFilter);
             if (s != null) subjectFilterName = s.getName(); else subjectFilter = -1;
         }
-        checkChipFor(statusFilter);
-
-        chipGroupStatus.setOnCheckedStateChangeListener((group, ids) -> {
-            statusFilter = filterForChip(group.getCheckedChipId());
-            applyFilters();
-        });
-        chipSubject.setOnClickListener(v -> showSubjectFilter());
-        chipSubject.setOnCloseIconClickListener(v -> showSubjectFilter());
-
-        // Les compteurs servent aussi de raccourcis de filtre
-        findViewById(R.id.statTodo).setOnClickListener(v -> checkChipFor(Task.STATUS_TODO));
-        findViewById(R.id.statProgress).setOnClickListener(v -> checkChipFor(Task.STATUS_IN_PROGRESS));
-        findViewById(R.id.statDone).setOnClickListener(v -> checkChipFor(Task.STATUS_DONE));
-        findViewById(R.id.statOverdue).setOnClickListener(v -> checkChipFor(F_OVERDUE));
+        // Les cadres-compteurs servent de filtres : appuyer = filtrer, appuyer à nouveau = tout afficher
+        for (int i = 0; i < cards.length; i++) {
+            String filter = cardFilters[i];
+            cards[i].setOnClickListener(v -> {
+                statusFilter = filter.equals(statusFilter) ? F_ALL : filter;
+                applyFilters();
+            });
+        }
 
         setupMenu();
+        BottomNav.setup(this, R.id.nav_tasks);
     }
 
     @Override
@@ -160,9 +171,28 @@ public class TasksActivity extends AppCompatActivity implements TaskAdapter.List
         tvCountDone.setText(String.valueOf(c[2]));
         tvCountOverdue.setText(String.valueOf(dao.countOverdue(userId, TaskUi.todayIso())));
 
-        int total = c[0] + c[1] + c[2];
-        toolbar.setSubtitle(total == 0 ? null
-                : getResources().getQuantityString(R.plurals.tasks_count_plural, total, total));
+    }
+
+    /** Le cadre du filtre choisi devient foncé (texte clair) ; les autres restent clairs. */
+    private void highlightSelectedCard() {
+        for (int i = 0; i < cards.length; i++) {
+            boolean selected = cardFilters[i].equals(statusFilter);
+            int light = ContextCompat.getColor(this, CARD_COLORS[i][0]);
+            int dark = ContextCompat.getColor(this, CARD_COLORS[i][1]);
+            int onDark = ContextCompat.getColor(this, R.color.sh_surface);
+            cards[i].setCardBackgroundColor(selected ? dark : light);
+            cardCounts[i].setTextColor(selected ? onDark : dark);
+            cardLabels[i].setTextColor(selected ? onDark : dark);
+            cards[i].setSelected(selected);
+            cards[i].setContentDescription(cardLabels[i].getText() + " : " + cardCounts[i].getText()
+                    + (selected ? ", " + getString(R.string.filter_selected) : ""));
+        }
+    }
+
+    /** Sous-titre : nombre de tâches affichées et matière filtrée. */
+    private void updateSubtitle(int shown) {
+        String count = getResources().getQuantityString(R.plurals.tasks_count_plural, shown, shown);
+        toolbar.setSubtitle(subjectFilter == -1 ? count : subjectFilterName + " · " + count);
     }
 
     /** Applique le statut, la matière et la recherche sur la liste complète. */
@@ -178,13 +208,13 @@ public class TasksActivity extends AppCompatActivity implements TaskAdapter.List
         }
         adapter.setItems(shown);
 
-        chipSubject.setText(subjectFilter == -1 ? getString(R.string.filter_all_subjects) : subjectFilterName);
+        highlightSelectedCard();
+        updateSubtitle(shown.size());
         updateEmptyState();
     }
 
     private boolean matchesStatus(Task t) {
         switch (statusFilter) {
-            case F_ACTIVE: return !t.isDone();
             case F_OVERDUE: return TaskUi.isOverdue(t);
             case Task.STATUS_TODO:
             case Task.STATUS_IN_PROGRESS:
@@ -228,35 +258,16 @@ public class TasksActivity extends AppCompatActivity implements TaskAdapter.List
     private void clearFilters() {
         subjectFilter = -1;
         subjectFilterName = null;
-        checkChipFor(F_ALL);
+        statusFilter = F_ALL;
         applyFilters();
     }
 
     // =========================== Filtres et tri ===========================
 
-    private void checkChipFor(String filter) {
-        int id = R.id.chipAll;
-        if (F_ACTIVE.equals(filter)) id = R.id.chipActive;
-        else if (Task.STATUS_TODO.equals(filter)) id = R.id.chipTodo;
-        else if (Task.STATUS_IN_PROGRESS.equals(filter)) id = R.id.chipProgress;
-        else if (Task.STATUS_DONE.equals(filter)) id = R.id.chipDone;
-        else if (F_OVERDUE.equals(filter)) id = R.id.chipOverdue;
-        chipGroupStatus.check(id);
-        statusFilter = filterForChip(id);
-    }
-
-    private String filterForChip(int id) {
-        if (id == R.id.chipActive) return F_ACTIVE;
-        if (id == R.id.chipTodo) return Task.STATUS_TODO;
-        if (id == R.id.chipProgress) return Task.STATUS_IN_PROGRESS;
-        if (id == R.id.chipDone) return Task.STATUS_DONE;
-        if (id == R.id.chipOverdue) return F_OVERDUE;
-        return F_ALL;
-    }
-
     private void showSubjectFilter() {
         List<Subject> subjects = new SubjectDAO(this).findByUser(userId);
-        PopupMenu menu = new PopupMenu(this, chipSubject);
+        View anchor = toolbar.findViewById(R.id.action_filter_subject);
+        PopupMenu menu = new PopupMenu(this, anchor != null ? anchor : toolbar);
         menu.getMenu().add(Menu.NONE, -1, 0, R.string.filter_all_subjects);
         for (int i = 0; i < subjects.size(); i++) {
             menu.getMenu().add(Menu.NONE, subjects.get(i).getId(), i + 1, subjects.get(i).getName());
@@ -289,6 +300,7 @@ public class TasksActivity extends AppCompatActivity implements TaskAdapter.List
         }
         toolbar.setOnMenuItemClickListener(item -> {
             int id = item.getItemId();
+            if (id == R.id.action_filter_subject) { showSubjectFilter(); return true; }
             if (id == R.id.sort_due_date) sort = TaskDAO.Sort.DUE_DATE;
             else if (id == R.id.sort_priority) sort = TaskDAO.Sort.PRIORITY;
             else if (id == R.id.sort_recent) sort = TaskDAO.Sort.RECENT;
@@ -308,23 +320,10 @@ public class TasksActivity extends AppCompatActivity implements TaskAdapter.List
         startActivity(i);
     }
 
-    @Override
-    public void onToggleDone(Task t) {
-        changeStatus(t, t.isDone() ? Task.STATUS_TODO : Task.STATUS_DONE);
-    }
-
+    /** Ex. 7 : la pastille de statut est une liste déroulante (À faire / En cours / Terminée). */
     @Override
     public void onStatusClick(Task t, View anchor) {
-        PopupMenu menu = new PopupMenu(this, anchor);
-        menu.inflate(R.menu.menu_task_status);
-        menu.setOnMenuItemClickListener(item -> {
-            int id = item.getItemId();
-            String status = id == R.id.status_done ? Task.STATUS_DONE
-                    : id == R.id.status_in_progress ? Task.STATUS_IN_PROGRESS : Task.STATUS_TODO;
-            if (!status.equals(t.getStatus())) changeStatus(t, status);
-            return true;
-        });
-        menu.show();
+        TaskStatusMenu.show(this, anchor, t, status -> changeStatus(t, status));
     }
 
     /** Ex. 7 : mise à jour dans SQLite, actualisation, message de confirmation (avec « Annuler »). */

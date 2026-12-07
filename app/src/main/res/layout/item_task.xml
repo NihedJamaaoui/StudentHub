@@ -17,23 +17,12 @@
         android:orientation="horizontal"
         android:paddingTop="12dp"
         android:paddingBottom="12dp"
-        android:paddingStart="6dp"
+        android:paddingStart="16dp"
         android:paddingEnd="14dp">
-
-        <!-- Case ronde : marquer comme terminee en un geste -->
-        <ImageButton
-            android:id="@+id/btnToggleDone"
-            android:layout_width="48dp"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:contentDescription="@string/mark_done"
-            android:src="@drawable/ic_radio_unchecked"
-            app:tint="?attr/colorPrimary" />
 
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="4dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -107,7 +96,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginStart="6dp" />
 
-                <!-- Appui sur le statut : changer le statut depuis la liste -->
+                <!-- Liste deroulante du statut : seul moyen de changer le statut depuis la liste -->
                 <TextView
                     android:id="@+id/tvTaskStatus"
                     style="@style/Widget.StudentHub.Badge"

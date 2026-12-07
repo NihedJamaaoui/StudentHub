@@ -20,6 +20,7 @@ import tn.isims.studenthubtn.tp.studenthub.dao.SubjectDAO;
 import tn.isims.studenthubtn.tp.studenthub.dao.TaskDAO;
 import tn.isims.studenthubtn.tp.studenthub.dao.UserDAO;
 import tn.isims.studenthubtn.tp.studenthub.model.User;
+import tn.isims.studenthubtn.tp.studenthub.utils.BottomNav;
 import tn.isims.studenthubtn.tp.studenthub.utils.SessionManager;
 import tn.isims.studenthubtn.tp.studenthub.utils.UiUtils;
 
@@ -63,9 +64,12 @@ public class ProfileActivity extends AppCompatActivity {
 
         findViewById(R.id.rowEditName).setOnClickListener(v -> showEditName());
         findViewById(R.id.rowChangePassword).setOnClickListener(v -> showChangePassword());
-        findViewById(R.id.rowLanguage).setOnClickListener(v -> UiUtils.toggleLanguage(this));
+        findViewById(R.id.rowLanguage).setOnClickListener(v -> UiUtils.showLanguageDialog(this));
         findViewById(R.id.rowLogout).setOnClickListener(v -> confirmLogout());
         findViewById(R.id.rowDeleteAccount).setOnClickListener(v -> showDeleteAccount());
+
+        // Barre de navigation du bas
+        BottomNav.setup(this, R.id.nav_profile);
     }
 
     @Override

@@ -6,7 +6,6 @@ import android.graphics.Paint;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -28,9 +27,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.VH> {
 
     public interface Listener {
         void onClick(Task t);
-        /** Appui sur la case ronde : terminée <-> à faire. */
-        void onToggleDone(Task t);
-        /** Appui sur la pastille de statut : choisir un autre statut. */
+        /** Appui sur la pastille de statut (liste déroulante) : choisir un autre statut. */
         void onStatusClick(Task t, View anchor);
     }
 
@@ -96,13 +93,6 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.VH> {
                 TaskUi.statusLabel(ctx, t.getStatus())));
         h.status.setOnClickListener(v -> listener.onStatusClick(t, v));
 
-        // Case ronde
-        h.toggle.setImageResource(done ? R.drawable.ic_check_circle : R.drawable.ic_radio_unchecked);
-        h.toggle.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(ctx,
-                done ? R.color.sh_status_done : R.color.sh_primary)));
-        h.toggle.setContentDescription(ctx.getString(done ? R.string.mark_todo : R.string.mark_done));
-        h.toggle.setOnClickListener(v -> listener.onToggleDone(t));
-
         // Carte : contour rouge pour les tâches en retard
         h.card.setStrokeWidth(overdue ? ctx.getResources().getDimensionPixelSize(R.dimen.task_overdue_stroke) : 0);
         h.card.setStrokeColor(ContextCompat.getColor(ctx, R.color.sh_error));
@@ -121,7 +111,6 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.VH> {
         final MaterialCardView card;
         final TextView title, subject, date, priority, status;
         final ImageView dateIcon;
-        final ImageButton toggle;
 
         VH(@NonNull View v) {
             super(v);
@@ -132,7 +121,6 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.VH> {
             dateIcon = v.findViewById(R.id.ivTaskDate);
             priority = v.findViewById(R.id.tvTaskPriority);
             status = v.findViewById(R.id.tvTaskStatus);
-            toggle = v.findViewById(R.id.btnToggleDone);
         }
     }
 }

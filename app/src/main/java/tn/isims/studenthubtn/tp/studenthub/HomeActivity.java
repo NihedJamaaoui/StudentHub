@@ -25,7 +25,9 @@ import tn.isims.studenthubtn.tp.studenthub.dao.UserDAO;
 import tn.isims.studenthubtn.tp.studenthub.model.Subject;
 import tn.isims.studenthubtn.tp.studenthub.model.Task;
 import tn.isims.studenthubtn.tp.studenthub.model.User;
+import tn.isims.studenthubtn.tp.studenthub.utils.BottomNav;
 import tn.isims.studenthubtn.tp.studenthub.utils.SessionManager;
+import tn.isims.studenthubtn.tp.studenthub.utils.TaskStatusMenu;
 import tn.isims.studenthubtn.tp.studenthub.utils.TaskUi;
 import tn.isims.studenthubtn.tp.studenthub.utils.UiUtils;
 
@@ -70,7 +72,7 @@ public class HomeActivity extends AppCompatActivity {
         String date = new SimpleDateFormat("EEEE d MMMM", locale).format(new Date());
         tvDate.setText(date.substring(0, 1).toUpperCase(locale) + date.substring(1));
 
-        findViewById(R.id.btnLangue).setOnClickListener(v -> UiUtils.toggleLanguage(this));
+        findViewById(R.id.btnLangue).setOnClickListener(v -> UiUtils.showLanguageDialog(this));
         findViewById(R.id.btnLogout).setOnClickListener(v -> confirmLogout());
 
         // ----- Tableau de bord -----
@@ -86,10 +88,8 @@ public class HomeActivity extends AppCompatActivity {
         findViewById(R.id.cardSubjects).setOnClickListener(v -> openSubjects());
         btnSeeAll.setOnClickListener(v -> openSubjects());
         findViewById(R.id.cardTasks).setOnClickListener(v -> openTasks(null));
-        findViewById(R.id.cardDeadlines).setOnClickListener(v -> openTasks("ACTIVE"));
-        findViewById(R.id.cardProfile).setOnClickListener(v ->
-                startActivity(new Intent(this, ProfileActivity.class)));
-        findViewById(R.id.btnSeeAllTasks).setOnClickListener(v -> openTasks("ACTIVE"));
+        findViewById(R.id.cardDeadlines).setOnClickListener(v -> openTasks(null));
+        findViewById(R.id.btnSeeAllTasks).setOnClickListener(v -> openTasks(null));
         tvTasksSummary = findViewById(R.id.tvTasksSummary);
         tvDeadlinesSummary = findViewById(R.id.tvDeadlinesSummary);
         layoutUpcoming = findViewById(R.id.layoutUpcoming);
@@ -103,16 +103,20 @@ public class HomeActivity extends AppCompatActivity {
                 i.putExtra("task_id", t.getId());
                 startActivity(i);
             }
-            @Override public void onToggleDone(Task t) {
-                taskDAO.updateStatus(t.getId(), userId, t.isDone() ? Task.STATUS_TODO : Task.STATUS_DONE);
-                Snackbar.make(rvTasks, getString(R.string.task_status_changed, TaskUi.statusLabel(
-                        HomeActivity.this, t.isDone() ? Task.STATUS_TODO : Task.STATUS_DONE)),
-                        Snackbar.LENGTH_SHORT).show();
-                onResume();
+            @Override public void onStatusClick(Task t, View anchor) {
+                TaskStatusMenu.show(HomeActivity.this, anchor, t, status -> {
+                    taskDAO.updateStatus(t.getId(), userId, status);
+                    Snackbar.make(rvTasks, getString(R.string.task_status_changed,
+                            TaskUi.statusLabel(HomeActivity.this, status)), Snackbar.LENGTH_SHORT)
+                            .setAnchorView(R.id.bottomNav).show();
+                    refreshTasks();
+                });
             }
-            @Override public void onStatusClick(Task t, View anchor) { onClick(t); }
         });
         rvTasks.setAdapter(upcomingAdapter);
+
+        // ----- Barre de navigation du bas -----
+        BottomNav.setup(this, R.id.nav_home);
 
         // ----- Apercu des matieres -----
         RecyclerView rv = findViewById(R.id.rvRecentSubjects);

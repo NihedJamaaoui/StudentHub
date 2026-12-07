@@ -21,6 +21,7 @@ import java.util.List;
 import tn.isims.studenthubtn.tp.studenthub.adapter.SubjectAdapter;
 import tn.isims.studenthubtn.tp.studenthub.dao.SubjectDAO;
 import tn.isims.studenthubtn.tp.studenthub.model.Subject;
+import tn.isims.studenthubtn.tp.studenthub.utils.BottomNav;
 import tn.isims.studenthubtn.tp.studenthub.utils.SessionManager;
 
 public class SubjectsActivity extends AppCompatActivity {
@@ -76,6 +77,9 @@ public class SubjectsActivity extends AppCompatActivity {
         });
 
         setupSearch();
+
+        // Barre de navigation du bas
+        BottomNav.setup(this, R.id.nav_subjects);
     }
 
     private void setupSearch() {

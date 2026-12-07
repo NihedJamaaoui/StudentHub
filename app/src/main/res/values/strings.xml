@@ -238,4 +238,16 @@
         <item quantity="many">Les %d tâches liées à cette matière seront aussi supprimées.</item>
         <item quantity="other">Les %d tâches liées à cette matière seront aussi supprimées.</item>
     </plurals>
+
+    <!-- Navigation et langue -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_subjects">Matières</string>
+    <string name="nav_tasks">Tâches</string>
+    <string name="nav_profile">Profil</string>
+    <string name="choose_language">Choisir la langue</string>
+    <string name="language_french">Français</string>
+    <string name="language_english">English</string>
+    <string name="current_language">Français</string>
+    <string name="filter_by_subject">Filtrer par matière</string>
+    <string name="filter_selected">filtre actif</string>
 </resources>

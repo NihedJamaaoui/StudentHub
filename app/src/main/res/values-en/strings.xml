@@ -231,4 +231,16 @@
         <item quantity="one">The task linked to this subject will also be deleted.</item>
         <item quantity="other">The %d tasks linked to this subject will also be deleted.</item>
     </plurals>
+
+    <!-- Navigation et langue -->
+    <string name="nav_home">Home</string>
+    <string name="nav_subjects">Subjects</string>
+    <string name="nav_tasks">Tasks</string>
+    <string name="nav_profile">Profile</string>
+    <string name="choose_language">Choose the language</string>
+    <string name="language_french">Français</string>
+    <string name="language_english">English</string>
+    <string name="current_language">English</string>
+    <string name="filter_by_subject">Filter by subject</string>
+    <string name="filter_selected">active filter</string>
 </resources>

@@ -11,9 +11,12 @@ import android.widget.EditText;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.core.os.LocaleListCompat;
 
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputLayout;
 
 import java.util.Locale;
+
+import tn.isims.studenthubtn.tp.studenthub.R;
 
 /** Petites fonctions utiles pour l'interface, partagees par tous les ecrans. */
 public final class UiUtils {
@@ -52,11 +55,34 @@ public final class UiUtils {
         return context.getResources().getConfiguration().getLocales().get(0);
     }
 
-    /** Passe de francais a anglais (et inversement). La langue choisie est memorisee. */
-    public static void toggleLanguage(Context context) {
+    /**
+     * Ouvre une fenêtre où l'utilisateur CHOISIT la langue (Français / English).
+     * La langue choisie est mémorisée par Android et appliquée à toute l'application.
+     */
+    public static void showLanguageDialog(Context context) {
+        String[] codes = {"fr", "en"};
+        String[] names = {context.getString(R.string.language_french), context.getString(R.string.language_english)};
         String current = currentLocale(context).getLanguage();
-        String next = "en".equals(current) ? "fr" : "en";
-        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(next));
+        int checked = "en".equals(current) ? 1 : 0;
+
+        new MaterialAlertDialogBuilder(context)
+                .setTitle(R.string.choose_language)
+                .setIcon(R.drawable.ic_language)
+                .setSingleChoiceItems(names, checked, (dialog, which) -> {
+                    dialog.dismiss();
+                    if (!codes[which].equals(current)) {
+                        AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags(codes[which]));
+                    }
+                })
+                .setNegativeButton(R.string.cancel, null)
+                .show();
+    }
+
+    /** Nom de la langue actuelle, affiché sous « Langue » dans le profil. */
+    public static String currentLanguageName(Context context) {
+        return "en".equals(currentLocale(context).getLanguage())
+                ? context.getString(R.string.language_english)
+                : context.getString(R.string.language_french);
     }
 
     /**

@@ -63,7 +63,7 @@ public class LoginActivity extends AppCompatActivity {
         btnRegister.setOnClickListener(v ->
                 startActivity(new Intent(this, RegisterActivity.class)));
 
-        btnLangue.setOnClickListener(v -> UiUtils.toggleLanguage(this));
+        btnLangue.setOnClickListener(v -> UiUtils.showLanguageDialog(this));
     }
 
     private void login() {

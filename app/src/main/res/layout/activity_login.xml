@@ -23,7 +23,7 @@
             android:layout_height="wrap_content"
             android:layout_gravity="end"
             android:contentDescription="@string/change_language"
-            android:text="@string/switch_language"
+            android:text="@string/current_language"
             app:icon="@drawable/ic_language" />
 
         <!-- Logo -->

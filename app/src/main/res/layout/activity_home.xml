@@ -274,7 +274,6 @@
                     android:id="@+id/cardDeadlines"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
-                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true">
@@ -318,52 +317,6 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
-                <!-- Mon profil -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/cardProfile"
-                    android:layout_width="0dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginStart="6dp"
-                    android:layout_weight="1"
-                    android:clickable="true"
-                    android:focusable="true">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <FrameLayout
-                            android:layout_width="44dp"
-                            android:layout_height="44dp"
-                            android:background="@drawable/bg_circle"
-                            android:backgroundTint="@color/sh_card_profile">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:layout_gravity="center"
-                                android:importantForAccessibility="no"
-                                android:src="@drawable/ic_person"
-                                app:tint="@color/sh_card_profile_icon" />
-                        </FrameLayout>
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
-                            android:text="@string/my_profile"
-                            android:textAppearance="@style/TextAppearance.StudentHub.SectionTitle" />
-
-                        <TextView
-                            android:id="@+id/tvProfileSummary"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/profile_summary"
-                            android:textAppearance="@style/TextAppearance.StudentHub.Body" />
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
             <!-- ===== Prochaines echeances (taches non terminees les plus proches) ===== -->
@@ -472,4 +425,5 @@
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
+    <include layout="@layout/view_bottom_nav" />
 </LinearLayout>
