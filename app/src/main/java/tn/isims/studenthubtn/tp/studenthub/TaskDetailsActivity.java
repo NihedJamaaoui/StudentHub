@@ -1,5 +1,6 @@
 package tn.isims.studenthubtn.tp.studenthub;
 
+import tn.isims.studenthubtn.tp.studenthub.utils.BottomNav;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.os.Bundle;
@@ -41,6 +42,8 @@ public class TaskDetailsActivity extends AppCompatActivity {
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> finish());
+        // Barre du bas : l'onglet parent est en évidence et ramène à sa liste
+        BottomNav.setupChild(this, R.id.nav_tasks);
 
         dao = new TaskDAO(this);
         userId = new SessionManager(this).getUserId();

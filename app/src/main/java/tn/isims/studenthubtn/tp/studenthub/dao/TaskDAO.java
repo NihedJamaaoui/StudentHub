@@ -36,7 +36,7 @@ public class TaskDAO {
     private static final String ORDER_RECENT = " ORDER BY t.id DESC";
 
     public TaskDAO(Context context) {
-        this.dbHelper = new DatabaseHelper(context);
+        this.dbHelper = DatabaseHelper.getInstance(context);
     }
 
     // ========================= Écriture =========================
@@ -44,7 +44,6 @@ public class TaskDAO {
     public long insert(Task t) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         long id = db.insert(DatabaseHelper.TABLE_TASKS, null, toValues(t));
-        db.close();
         return id;
     }
 
@@ -53,7 +52,6 @@ public class TaskDAO {
         int rows = db.update(DatabaseHelper.TABLE_TASKS, toValues(t),
                 DatabaseHelper.COL_TASK_ID + " = ? AND " + DatabaseHelper.COL_TASK_USER_ID + " = ?",
                 new String[]{String.valueOf(t.getId()), String.valueOf(t.getUserId())});
-        db.close();
         return rows;
     }
 
@@ -65,7 +63,6 @@ public class TaskDAO {
         int rows = db.update(DatabaseHelper.TABLE_TASKS, cv,
                 DatabaseHelper.COL_TASK_ID + " = ? AND " + DatabaseHelper.COL_TASK_USER_ID + " = ?",
                 new String[]{String.valueOf(taskId), String.valueOf(userId)});
-        db.close();
         return rows;
     }
 
@@ -75,7 +72,6 @@ public class TaskDAO {
         int rows = db.delete(DatabaseHelper.TABLE_TASKS,
                 DatabaseHelper.COL_TASK_ID + " = ? AND " + DatabaseHelper.COL_TASK_USER_ID + " = ?",
                 new String[]{String.valueOf(taskId), String.valueOf(userId)});
-        db.close();
         return rows;
     }
 
@@ -85,7 +81,6 @@ public class TaskDAO {
         ContentValues cv = toValues(t);
         cv.put(DatabaseHelper.COL_TASK_ID, t.getId());
         long id = db.insert(DatabaseHelper.TABLE_TASKS, null, cv);
-        db.close();
         return id;
     }
 
@@ -124,6 +119,24 @@ public class TaskDAO {
         return list.isEmpty() ? null : list.get(0);
     }
 
+    /**
+     * TP 8 (v2.1) : recherche globale dans le titre et la description des tâches.
+     * Le texte est passé en paramètre (?) : aucune injection SQL possible.
+     */
+    public List<Task> search(int userId, String text) {
+        String like = "%" + escapeLike(text) + "%";
+        return query(SELECT_WITH_SUBJECT + " WHERE t." + DatabaseHelper.COL_TASK_USER_ID + " = ?"
+                        + " AND (t." + DatabaseHelper.COL_TASK_TITLE + " LIKE ? ESCAPE '\\'"
+                        + " OR t." + DatabaseHelper.COL_TASK_DESC + " LIKE ? ESCAPE '\\')" + ORDER_DUE
+                        + " LIMIT 50",
+                String.valueOf(userId), like, like);
+    }
+
+    /** Les caractères % et _ sont des jokers en SQL : on les protège pour chercher le texte exact. */
+    static String escapeLike(String text) {
+        return text.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_");
+    }
+
     // ========================= Statistiques =========================
 
     /** Nombre de tâches par statut : [à faire, en cours, terminées]. */
@@ -141,7 +154,6 @@ public class TaskDAO {
             else counts[0] += n;
         }
         c.close();
-        db.close();
         return counts;
     }
 
@@ -177,7 +189,6 @@ public class TaskDAO {
         Cursor c = db.rawQuery(sql, args);
         while (c.moveToNext()) list.add(cursorToTask(c));
         c.close();
-        db.close();
         return list;
     }
 
@@ -186,7 +197,6 @@ public class TaskDAO {
         Cursor c = db.rawQuery(sql, args);
         int n = c.moveToFirst() ? c.getInt(0) : 0;
         c.close();
-        db.close();
         return n;
     }
 

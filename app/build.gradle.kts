@@ -12,8 +12,10 @@ android {
         applicationId = "tn.isims.studenthubtn.tp.studenthub"
         minSdk = 24
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0"
+        // TP 8 : version 2.0 (qualite, securite, rappels, export, tests, CI)
+        //        version 2.1 (notes et moyennes, recherche globale, accessibilite, release auto)
+        versionCode = 3
+        versionName = "2.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

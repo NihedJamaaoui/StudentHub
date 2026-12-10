@@ -8,7 +8,6 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
-import java.util.concurrent.TimeUnit;
 
 import tn.isims.studenthubtn.tp.studenthub.R;
 import tn.isims.studenthubtn.tp.studenthub.model.Task;
@@ -93,7 +92,8 @@ public final class TaskUi {
         Calendar due = parse(isoDate);
         if (due == null) return Long.MAX_VALUE;
         Calendar today = parse(todayIso());
-        return TimeUnit.MILLISECONDS.toDays(due.getTimeInMillis() - today.getTimeInMillis());
+        // Arrondi : un jour de changement d'heure dure 23 ou 25 h
+        return Math.round((due.getTimeInMillis() - today.getTimeInMillis()) / 86_400_000.0);
     }
 
     /** Une tâche est en retard si sa date est dépassée et qu'elle n'est pas terminée. */

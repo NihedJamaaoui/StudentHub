@@ -13,7 +13,7 @@ public class SubjectDAO {
     private final DatabaseHelper dbHelper;
 
     public SubjectDAO(Context context) {
-        this.dbHelper = new DatabaseHelper(context);
+        this.dbHelper = DatabaseHelper.getInstance(context);
     }
 
     public long insert(Subject s) {
@@ -25,7 +25,6 @@ public class SubjectDAO {
         cv.put(DatabaseHelper.COL_SUB_DESC, s.getDescription());
         cv.put(DatabaseHelper.COL_SUB_USER_ID, s.getUserId());
         long id = db.insert(DatabaseHelper.TABLE_SUBJECTS, null, cv);
-        db.close();
         return id;
     }
 
@@ -40,19 +39,37 @@ public class SubjectDAO {
             do { list.add(cursorToSubject(c)); } while (c.moveToNext());
         }
         c.close();
-        db.close();
         return list;
     }
 
-    public Subject findById(int id) {
+    /** TP 8 (v2.1) : recherche globale par nom, code ou enseignant. */
+    public List<Subject> search(int userId, String text) {
+        List<Subject> list = new ArrayList<>();
+        String like = "%" + TaskDAO.escapeLike(text) + "%";
         SQLiteDatabase db = dbHelper.getReadableDatabase();
         Cursor c = db.query(DatabaseHelper.TABLE_SUBJECTS, null,
-                DatabaseHelper.COL_SUB_ID + " = ?",
-                new String[]{String.valueOf(id)}, null, null, null);
+                DatabaseHelper.COL_SUB_USER_ID + " = ? AND (" + DatabaseHelper.COL_SUB_NAME + " LIKE ? ESCAPE '\\' OR "
+                        + DatabaseHelper.COL_SUB_CODE + " LIKE ? ESCAPE '\\' OR "
+                        + DatabaseHelper.COL_SUB_TEACHER + " LIKE ? ESCAPE '\\')",
+                new String[]{String.valueOf(userId), like, like, like},
+                null, null, DatabaseHelper.COL_SUB_NAME + " ASC", "50");
+        while (c.moveToNext()) list.add(cursorToSubject(c));
+        c.close();
+        return list;
+    }
+
+    /**
+     * TP 8 (sécurité) : on cherche la matière PAR SON ID ET PAR SON PROPRIÉTAIRE.
+     * Un utilisateur ne peut donc jamais ouvrir la matière d'un autre compte.
+     */
+    public Subject findById(int id, int userId) {
+        SQLiteDatabase db = dbHelper.getReadableDatabase();
+        Cursor c = db.query(DatabaseHelper.TABLE_SUBJECTS, null,
+                DatabaseHelper.COL_SUB_ID + " = ? AND " + DatabaseHelper.COL_SUB_USER_ID + " = ?",
+                new String[]{String.valueOf(id), String.valueOf(userId)}, null, null, null);
         Subject s = null;
         if (c.moveToFirst()) s = cursorToSubject(c);
         c.close();
-        db.close();
         return s;
     }
 
@@ -64,18 +81,16 @@ public class SubjectDAO {
         cv.put(DatabaseHelper.COL_SUB_TEACHER, s.getTeacher());
         cv.put(DatabaseHelper.COL_SUB_DESC, s.getDescription());
         int rows = db.update(DatabaseHelper.TABLE_SUBJECTS, cv,
-                DatabaseHelper.COL_SUB_ID + " = ?",
-                new String[]{String.valueOf(s.getId())});
-        db.close();
+                DatabaseHelper.COL_SUB_ID + " = ? AND " + DatabaseHelper.COL_SUB_USER_ID + " = ?",
+                new String[]{String.valueOf(s.getId()), String.valueOf(s.getUserId())});
         return rows;
     }
 
-    public int delete(int id) {
+    public int delete(int id, int userId) {
         SQLiteDatabase db = dbHelper.getWritableDatabase();
         int rows = db.delete(DatabaseHelper.TABLE_SUBJECTS,
-                DatabaseHelper.COL_SUB_ID + " = ?",
-                new String[]{String.valueOf(id)});
-        db.close();
+                DatabaseHelper.COL_SUB_ID + " = ? AND " + DatabaseHelper.COL_SUB_USER_ID + " = ?",
+                new String[]{String.valueOf(id), String.valueOf(userId)});
         return rows;
     }
 
@@ -92,7 +107,6 @@ public class SubjectDAO {
                 null, null, null);
         boolean exists = c.moveToFirst();
         c.close();
-        db.close();
         return exists;
     }
 

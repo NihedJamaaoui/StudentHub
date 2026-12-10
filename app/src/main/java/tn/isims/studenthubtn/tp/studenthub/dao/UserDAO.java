@@ -13,7 +13,7 @@ public class UserDAO {
     private final DatabaseHelper helper;
 
     public UserDAO(Context context) {
-        helper = new DatabaseHelper(context);
+        helper = DatabaseHelper.getInstance(context);
     }
 
     // Vérifie si un email est déjà utilisé
@@ -49,8 +49,8 @@ public class UserDAO {
         c.close();
         if (u == null || !PasswordUtils.verify(password, u.getPassword())) return null;
 
-        // Ancien compte avec mot de passe en clair : on le protège maintenant
-        if (!PasswordUtils.isHashed(u.getPassword())) updatePassword(u.getId(), password);
+        // Ancien format (clair ou SHA-256) : on le convertit au format PBKDF2 actuel
+        if (PasswordUtils.needsRehash(u.getPassword())) updatePassword(u.getId(), password);
         return u;
     }
 

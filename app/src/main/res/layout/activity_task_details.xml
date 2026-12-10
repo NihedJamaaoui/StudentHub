@@ -334,4 +334,7 @@
             app:icon="@drawable/ic_edit"
             app:iconGravity="textStart" />
     </LinearLayout>
+
+    <!-- Barre de navigation du bas, présente sur tous les écrans -->
+    <include layout="@layout/view_bottom_nav" />
 </LinearLayout>

@@ -1,5 +1,6 @@
 package tn.isims.studenthubtn.tp.studenthub;
 
+import tn.isims.studenthubtn.tp.studenthub.utils.BottomNav;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Toast;
@@ -36,6 +37,8 @@ public class AddTaskActivity extends AppCompatActivity {
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        // Barre du bas : l'onglet parent est en évidence et ramène à sa liste
+        BottomNav.setupChild(this, R.id.nav_tasks);
         findViewById(R.id.btnAddTask).setOnClickListener(v -> addTask());
 
         // Retour : si l'utilisateur a commencé à remplir, on lui demande confirmation

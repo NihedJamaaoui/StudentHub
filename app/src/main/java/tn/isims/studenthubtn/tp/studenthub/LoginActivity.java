@@ -2,7 +2,6 @@ package tn.isims.studenthubtn.tp.studenthub;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Patterns;
 import android.view.inputmethod.EditorInfo;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -13,7 +12,9 @@ import com.google.android.material.textfield.TextInputLayout;
 
 import tn.isims.studenthubtn.tp.studenthub.dao.UserDAO;
 import tn.isims.studenthubtn.tp.studenthub.model.User;
+import tn.isims.studenthubtn.tp.studenthub.utils.LoginThrottle;
 import tn.isims.studenthubtn.tp.studenthub.utils.SessionManager;
+import tn.isims.studenthubtn.tp.studenthub.utils.Validator;
 import tn.isims.studenthubtn.tp.studenthub.utils.UiUtils;
 
 public class LoginActivity extends AppCompatActivity {
@@ -22,6 +23,7 @@ public class LoginActivity extends AppCompatActivity {
     private TextInputEditText etEmail, etPassword;
     private UserDAO userDAO;
     private SessionManager session;
+    private LoginThrottle throttle;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,6 +31,7 @@ public class LoginActivity extends AppCompatActivity {
 
         userDAO = new UserDAO(this);
         session = new SessionManager(this);
+        throttle = new LoginThrottle(this);
 
         // Deja connecte ? On va directement a l'accueil (pas besoin de se reconnecter)
         if (session.isLoggedIn() && userDAO.findById(session.getUserId()) != null) {
@@ -74,7 +77,7 @@ public class LoginActivity extends AppCompatActivity {
         if (email.isEmpty()) {
             tilEmail.setError(getString(R.string.error_required));
             ok = false;
-        } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+        } else if (!Validator.isValidEmail(email)) {
             tilEmail.setError(getString(R.string.error_email_invalid));
             ok = false;
         }
@@ -84,13 +87,29 @@ public class LoginActivity extends AppCompatActivity {
         }
         if (!ok) return;
 
+        // TP 8 : trop d'essais ratés -> connexion bloquée quelques secondes
+        long locked = throttle.remainingLockMs(email);
+        if (locked > 0) {
+            tilPassword.setError(getString(R.string.error_login_locked, (int) Math.ceil(locked / 1000.0)));
+            return;
+        }
+
         User u = userDAO.login(email, password);
         if (u != null) {
+            throttle.reset(email);
             UiUtils.hideKeyboard(this);
             session.setUserId(u.getId());
             goToHome();
         } else {
-            tilPassword.setError(getString(R.string.error_login_failed));
+            int left = throttle.recordFailure(email);
+            if (left <= 0) {
+                long wait = throttle.remainingLockMs(email);
+                tilPassword.setError(getString(R.string.error_login_locked, (int) Math.ceil(wait / 1000.0)));
+            } else if (left <= 2) {
+                tilPassword.setError(getResources().getQuantityString(R.plurals.error_login_attempts_left, left, left));
+            } else {
+                tilPassword.setError(getString(R.string.error_login_failed));
+            }
             etPassword.setText("");
             etPassword.requestFocus();
         }

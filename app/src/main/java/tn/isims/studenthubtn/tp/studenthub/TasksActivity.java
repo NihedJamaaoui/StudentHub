@@ -133,7 +133,7 @@ public class TasksActivity extends AppCompatActivity implements TaskAdapter.List
         }
         subjectFilter = getIntent().getIntExtra("subject_id", -1);
         if (subjectFilter != -1) {
-            Subject s = new SubjectDAO(this).findById(subjectFilter);
+            Subject s = new SubjectDAO(this).findById(subjectFilter, userId);
             if (s != null) subjectFilterName = s.getName(); else subjectFilter = -1;
         }
         // Les cadres-compteurs servent de filtres : appuyer = filtrer, appuyer à nouveau = tout afficher

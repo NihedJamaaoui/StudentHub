@@ -19,6 +19,7 @@ import java.util.Locale;
 
 import tn.isims.studenthubtn.tp.studenthub.adapter.SubjectAdapter;
 import tn.isims.studenthubtn.tp.studenthub.adapter.TaskAdapter;
+import tn.isims.studenthubtn.tp.studenthub.dao.GradeDAO;
 import tn.isims.studenthubtn.tp.studenthub.dao.TaskDAO;
 import tn.isims.studenthubtn.tp.studenthub.dao.SubjectDAO;
 import tn.isims.studenthubtn.tp.studenthub.dao.UserDAO;
@@ -26,6 +27,8 @@ import tn.isims.studenthubtn.tp.studenthub.model.Subject;
 import tn.isims.studenthubtn.tp.studenthub.model.Task;
 import tn.isims.studenthubtn.tp.studenthub.model.User;
 import tn.isims.studenthubtn.tp.studenthub.utils.BottomNav;
+import tn.isims.studenthubtn.tp.studenthub.utils.GradeCalculator;
+import tn.isims.studenthubtn.tp.studenthub.utils.GradeUi;
 import tn.isims.studenthubtn.tp.studenthub.utils.SessionManager;
 import tn.isims.studenthubtn.tp.studenthub.utils.TaskStatusMenu;
 import tn.isims.studenthubtn.tp.studenthub.utils.TaskUi;
@@ -43,6 +46,8 @@ public class HomeActivity extends AppCompatActivity {
     private TaskDAO taskDAO;
     private TaskAdapter upcomingAdapter;
     private int userId;
+    private GradeDAO gradeDAO;
+    private TextView tvGradesSummary;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -50,8 +55,9 @@ public class HomeActivity extends AppCompatActivity {
 
         session = new SessionManager(this);
         userId = session.getUserId();
-        User user = new UserDAO(this).findById(userId);
-        if (user == null) {          // pas connecte -> retour a la connexion
+        // Session expirée (30 jours sans activité) ou compte supprimé -> retour à la connexion
+        User user = session.isLoggedIn() ? new UserDAO(this).findById(userId) : null;
+        if (user == null) {
             logout();
             return;
         }
@@ -72,6 +78,8 @@ public class HomeActivity extends AppCompatActivity {
         String date = new SimpleDateFormat("EEEE d MMMM", locale).format(new Date());
         tvDate.setText(date.substring(0, 1).toUpperCase(locale) + date.substring(1));
 
+        findViewById(R.id.btnSearch).setOnClickListener(v ->
+                startActivity(new Intent(this, SearchActivity.class)));
         findViewById(R.id.btnLangue).setOnClickListener(v -> UiUtils.showLanguageDialog(this));
         findViewById(R.id.btnLogout).setOnClickListener(v -> confirmLogout());
 
@@ -93,6 +101,12 @@ public class HomeActivity extends AppCompatActivity {
         tvTasksSummary = findViewById(R.id.tvTasksSummary);
         tvDeadlinesSummary = findViewById(R.id.tvDeadlinesSummary);
         layoutUpcoming = findViewById(R.id.layoutUpcoming);
+
+        // ----- Ma moyenne (TP 8, v2.1) -----
+        gradeDAO = new GradeDAO(this);
+        tvGradesSummary = findViewById(R.id.tvGradesSummary);
+        findViewById(R.id.cardGrades).setOnClickListener(v ->
+                startActivity(new Intent(this, GradesActivity.class)));
 
         // ----- Prochaines echeances (3 taches non terminees les plus proches) -----
         RecyclerView rvTasks = findViewById(R.id.rvUpcomingTasks);
@@ -133,6 +147,7 @@ public class HomeActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (session != null) session.touch();
         if (subjectDAO == null) return;
 
         List<Subject> subjects = subjectDAO.findByUser(userId);
@@ -148,6 +163,9 @@ public class HomeActivity extends AppCompatActivity {
         btnSeeAll.setVisibility(count == 0 ? View.GONE : View.VISIBLE);
 
         refreshTasks();
+
+        double average = GradeCalculator.generalAverage(gradeDAO.findByUser(userId));
+        tvGradesSummary.setText(GradeUi.summary(this, average));
     }
 
     /** Résumé des tâches sur l'accueil : à faire, en retard et prochaine échéance. */

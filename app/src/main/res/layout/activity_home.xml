@@ -52,6 +52,16 @@
                 android:textAppearance="@style/TextAppearance.StudentHub.Body" />
         </LinearLayout>
 
+        <!-- TP 8 (v2.1) : recherche globale -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSearch"
+            style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:contentDescription="@string/search_title"
+            app:icon="@drawable/ic_search" />
+
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLangue"
             style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
@@ -274,6 +284,7 @@
                     android:id="@+id/cardDeadlines"
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="1"
                     android:clickable="true"
                     android:focusable="true">
@@ -313,6 +324,55 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/deadlines_placeholder"
+                            android:textAppearance="@style/TextAppearance.StudentHub.Body" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Ma moyenne (TP 8, v2.1) -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardGrades"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <FrameLayout
+                            android:layout_width="44dp"
+                            android:layout_height="44dp"
+                            android:background="@drawable/bg_circle"
+                            android:backgroundTint="@color/sh_card_profile">
+
+                            <ImageView
+                                android:layout_width="24dp"
+                                android:layout_height="24dp"
+                                android:layout_gravity="center"
+                                android:importantForAccessibility="no"
+                                android:src="@drawable/ic_grade"
+                                app:tint="@color/sh_card_profile_icon" />
+                        </FrameLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/grades_my_average"
+                            android:textAppearance="@style/TextAppearance.StudentHub.SectionTitle" />
+
+                        <TextView
+                            android:id="@+id/tvGradesSummary"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:ellipsize="end"
+                            android:maxLines="2"
+                            android:text="@string/grades_none"
                             android:textAppearance="@style/TextAppearance.StudentHub.Body" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>

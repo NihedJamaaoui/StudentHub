@@ -20,7 +20,7 @@
     <string name="first_name">First name</string>
     <string name="last_name">Last name</string>
     <string name="confirm_password">Confirm password</string>
-    <string name="password_helper">At least 6 characters</string>
+    <string name="password_helper">At least 8 characters, letters and digits</string>
     <string name="create_account_button">Create my account</string>
 
     <!-- Input errors -->
@@ -243,4 +243,94 @@
     <string name="current_language">English</string>
     <string name="filter_by_subject">Filter by subject</string>
     <string name="filter_selected">active filter</string>
+
+    <!-- TP 8 : qualite, securite, preferences, donnees -->
+    <string name="error_login_locked">Too many attempts. Try again in %1$d seconds.</string>
+    <string name="error_name_invalid">Use letters only (40 characters max).</string>
+    <string name="error_password_weak">At least 8 characters, with a letter and a digit.</string>
+    <string name="password_strength_label">Strength: %1$s</string>
+    <string name="strength_weak">weak</string>
+    <string name="strength_fair">fair</string>
+    <string name="strength_good">good</string>
+    <string name="strength_strong">strong</string>
+    <string name="profile_preferences_title">Preferences</string>
+    <string name="reminders_title">Deadline reminders</string>
+    <string name="reminders_hint">A notification every morning around 8 am</string>
+    <string name="reminders_test">Test now</string>
+    <string name="reminders_enabled">Reminders on: every morning around 8 am.</string>
+    <string name="reminders_disabled">Reminders off.</string>
+    <string name="reminders_permission_denied">Allow StudentHub notifications in your phone settings.</string>
+    <string name="reminder_channel_name">Deadlines</string>
+    <string name="reminder_channel_description">Daily reminder of upcoming tasks</string>
+    <string name="reminder_title">StudentHub · Your deadlines</string>
+    <string name="reminder_text">Today: %1$d · Tomorrow: %2$d · Overdue: %3$d</string>
+    <string name="reminder_nothing">No deadlines today or tomorrow. Well done!</string>
+    <string name="theme_title">Theme</string>
+    <string name="theme_system">Same as phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="profile_data_title">My data</string>
+    <string name="export_csv_title">Export my tasks</string>
+    <string name="export_csv_hint">CSV file (Excel, Google Sheets)</string>
+    <string name="export_done">Export complete.</string>
+    <string name="export_error">Could not write the file.</string>
+    <string name="backup_title">Back up my data</string>
+    <string name="backup_hint">Subjects, tasks and grades in a JSON file</string>
+    <string name="backup_done">Backup saved.</string>
+    <string name="restore_title">Restore a backup</string>
+    <string name="restore_hint">Adds missing items, deletes nothing</string>
+    <string name="restore_confirm">Subjects and tasks from the backup will be added to your account. Items already present are not duplicated.</string>
+    <string name="restore_button">Restore</string>
+    <string name="restore_done">Restore complete.\n\nSubjects added: %1$d\nTasks added: %2$d\nGrades added: %3$d\nAlready present (skipped): %4$d</string>
+    <string name="restore_error">This file is not a valid StudentHub backup.</string>
+    <string name="csv_title">Title</string>
+    <string name="csv_subject">Subject</string>
+    <string name="csv_due">Due date</string>
+    <string name="csv_priority">Priority</string>
+    <string name="csv_status">Status</string>
+    <string name="csv_description">Description</string>
+    <plurals name="error_login_attempts_left">
+        <item quantity="one">Wrong password. %d attempt left before lock.</item>
+        <item quantity="other">Wrong password. %d attempts left before lock.</item>
+    </plurals>
+
+    <!-- ===== TP 8 (v2.1): grades and averages ===== -->
+    <string name="grades_title">My grades</string>
+    <string name="grades_my_average">My average</string>
+    <string name="grades_general_average">Overall average</string>
+    <string name="grades_by_subject">Average by subject</string>
+    <string name="grades_empty">Add a subject first, then enter your grades from its page.</string>
+    <string name="grades_none">No grades yet</string>
+    <string name="grades_average_value">%1$s/20</string>
+    <string name="grades_subject_title">Grades</string>
+    <string name="grade_add_title">Add a grade</string>
+    <string name="grade_label_hint">Label (e.g. Test 1, Exam)</string>
+    <string name="grade_value_hint">Grade</string>
+    <string name="grade_coef_hint">Coefficient</string>
+    <string name="grade_meta">Coef. %1$s · %2$s</string>
+    <string name="grade_added">Grade added.</string>
+    <string name="grade_error">Could not save the grade.</string>
+    <string name="grade_deleted">Grade deleted.</string>
+    <string name="grade_delete">Delete grade</string>
+    <string name="grade_delete_message">Delete the grade “%1$s”?</string>
+    <string name="error_grade_value">The grade must be between 0 and 20</string>
+    <string name="error_grade_coef">Coefficient: above 0 and at most 10</string>
+    <string name="error_grade_label_long">40 characters maximum</string>
+    <string name="mention_tres_bien">Excellent</string>
+    <string name="mention_bien">Very good</string>
+    <string name="mention_assez_bien">Good</string>
+    <string name="mention_passable">Pass</string>
+    <string name="mention_insuffisant">Fail</string>
+    <plurals name="grades_count_plural">
+        <item quantity="one">%d grade</item>
+        <item quantity="other">%d grades</item>
+    </plurals>
+
+    <!-- ===== TP 8 (v2.1): global search ===== -->
+    <string name="search_title">Search</string>
+    <string name="search_hint">Subject, code, teacher or task</string>
+    <string name="search_start">Type at least 2 letters to search your subjects and tasks.</string>
+    <string name="search_no_result">No results for “%1$s”.</string>
+    <string name="search_subjects_header">Subjects (%1$d)</string>
+    <string name="search_tasks_header">Tasks (%1$d)</string>
 </resources>

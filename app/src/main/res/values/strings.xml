@@ -20,7 +20,7 @@
     <string name="first_name">Prénom</string>
     <string name="last_name">Nom</string>
     <string name="confirm_password">Confirmer le mot de passe</string>
-    <string name="password_helper">Au moins 6 caractères</string>
+    <string name="password_helper">8 caractères minimum, avec lettres et chiffres</string>
     <string name="create_account_button">Créer mon compte</string>
 
     <!-- Erreurs de saisie -->
@@ -250,4 +250,96 @@
     <string name="current_language">Français</string>
     <string name="filter_by_subject">Filtrer par matière</string>
     <string name="filter_selected">filtre actif</string>
+
+    <!-- TP 8 : qualite, securite, preferences, donnees -->
+    <string name="error_login_locked">Trop d\'essais. Réessaie dans %1$d secondes.</string>
+    <string name="error_name_invalid">Utilise uniquement des lettres (40 caractères maximum).</string>
+    <string name="error_password_weak">8 caractères minimum, avec au moins une lettre et un chiffre.</string>
+    <string name="password_strength_label">Robustesse : %1$s</string>
+    <string name="strength_weak">faible</string>
+    <string name="strength_fair">moyenne</string>
+    <string name="strength_good">bonne</string>
+    <string name="strength_strong">excellente</string>
+    <string name="profile_preferences_title">Préférences</string>
+    <string name="reminders_title">Rappels des échéances</string>
+    <string name="reminders_hint">Une notification chaque matin vers 8 h</string>
+    <string name="reminders_test">Tester maintenant</string>
+    <string name="reminders_enabled">Rappels activés : chaque matin vers 8 h.</string>
+    <string name="reminders_disabled">Rappels désactivés.</string>
+    <string name="reminders_permission_denied">Autorise les notifications de StudentHub dans les paramètres du téléphone.</string>
+    <string name="reminder_channel_name">Échéances</string>
+    <string name="reminder_channel_description">Rappel quotidien des tâches à rendre</string>
+    <string name="reminder_title">StudentHub · Tes échéances</string>
+    <string name="reminder_text">Aujourd\'hui : %1$d · Demain : %2$d · En retard : %3$d</string>
+    <string name="reminder_nothing">Aucune échéance aujourd\'hui ni demain. Bon travail !</string>
+    <string name="theme_title">Thème</string>
+    <string name="theme_system">Comme le téléphone</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="profile_data_title">Mes données</string>
+    <string name="export_csv_title">Exporter mes tâches</string>
+    <string name="export_csv_hint">Fichier CSV (Excel, Google Sheets)</string>
+    <string name="export_done">Export terminé.</string>
+    <string name="export_error">Impossible d\'écrire le fichier.</string>
+    <string name="backup_title">Sauvegarder mes données</string>
+    <string name="backup_hint">Matières, tâches et notes dans un fichier JSON</string>
+    <string name="backup_done">Sauvegarde enregistrée.</string>
+    <string name="restore_title">Restaurer une sauvegarde</string>
+    <string name="restore_hint">Ajoute les éléments manquants, sans rien effacer</string>
+    <string name="restore_confirm">Les matières et tâches de la sauvegarde seront ajoutées à ton compte. Les éléments déjà présents ne sont pas dupliqués.</string>
+    <string name="restore_button">Restaurer</string>
+    <string name="restore_done">Restauration terminée.\n\nMatières ajoutées : %1$d\nTâches ajoutées : %2$d\nNotes ajoutées : %3$d\nDéjà présents (ignorés) : %4$d</string>
+    <string name="restore_error">Ce fichier n\'est pas une sauvegarde StudentHub valide.</string>
+    <string name="csv_title">Titre</string>
+    <string name="csv_subject">Matière</string>
+    <string name="csv_due">Date limite</string>
+    <string name="csv_priority">Priorité</string>
+    <string name="csv_status">Statut</string>
+    <string name="csv_description">Description</string>
+    <plurals name="error_login_attempts_left">
+        <item quantity="one">Mot de passe incorrect. Encore %d essai avant blocage.</item>
+        <item quantity="many">Mot de passe incorrect. Encore %d essais avant blocage.</item>
+        <item quantity="other">Mot de passe incorrect. Encore %d essais avant blocage.</item>
+    </plurals>
+
+    <!-- ===== TP 8 (v2.1) : notes et moyennes ===== -->
+    <string name="grades_title">Mes notes</string>
+    <string name="grades_my_average">Ma moyenne</string>
+    <string name="grades_general_average">Moyenne générale</string>
+    <string name="grades_by_subject">Moyenne par matière</string>
+    <string name="grades_empty">Ajoute d\'abord une matière, puis saisis tes notes depuis sa fiche.</string>
+    <string name="grades_none">Aucune note</string>
+    <string name="grades_average_value">%1$s/20</string>
+    <string name="grades_subject_title">Notes</string>
+    <string name="grade_add_title">Ajouter une note</string>
+    <string name="grade_label_hint">Intitulé (ex. DS 1, Examen)</string>
+    <string name="grade_value_hint">Note</string>
+    <string name="grade_coef_hint">Coefficient</string>
+    <string name="grade_meta">Coef. %1$s · %2$s</string>
+    <string name="grade_added">Note ajoutée.</string>
+    <string name="grade_error">Impossible d\'enregistrer la note.</string>
+    <string name="grade_deleted">Note supprimée.</string>
+    <string name="grade_delete">Supprimer la note</string>
+    <string name="grade_delete_message">Supprimer la note « %1$s » ?</string>
+    <string name="error_grade_value">La note doit être comprise entre 0 et 20</string>
+    <string name="error_grade_coef">Coefficient : plus de 0 et au maximum 10</string>
+    <string name="error_grade_label_long">40 caractères maximum</string>
+    <string name="mention_tres_bien">Très bien</string>
+    <string name="mention_bien">Bien</string>
+    <string name="mention_assez_bien">Assez bien</string>
+    <string name="mention_passable">Passable</string>
+    <string name="mention_insuffisant">Insuffisant</string>
+    <plurals name="grades_count_plural">
+        <item quantity="one">%d note</item>
+        <item quantity="many">%d notes</item>
+        <item quantity="other">%d notes</item>
+    </plurals>
+
+    <!-- ===== TP 8 (v2.1) : recherche globale ===== -->
+    <string name="search_title">Rechercher</string>
+    <string name="search_hint">Matière, code, enseignant ou tâche</string>
+    <string name="search_start">Tape au moins 2 lettres pour chercher dans tes matières et tes tâches.</string>
+    <string name="search_no_result">Aucun résultat pour « %1$s ».</string>
+    <string name="search_subjects_header">Matières (%1$d)</string>
+    <string name="search_tasks_header">Tâches (%1$d)</string>
 </resources>

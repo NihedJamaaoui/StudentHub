@@ -2,14 +2,15 @@ package tn.isims.studenthubtn.tp.studenthub;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Patterns;
+import android.content.res.ColorStateList;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
 import android.view.inputmethod.EditorInfo;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
@@ -18,6 +19,11 @@ import tn.isims.studenthubtn.tp.studenthub.dao.UserDAO;
 import tn.isims.studenthubtn.tp.studenthub.model.User;
 import tn.isims.studenthubtn.tp.studenthub.utils.SessionManager;
 import tn.isims.studenthubtn.tp.studenthub.utils.UiUtils;
+import tn.isims.studenthubtn.tp.studenthub.utils.Validator;
+
+import androidx.core.content.ContextCompat;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
+import android.widget.TextView;
 
 public class RegisterActivity extends AppCompatActivity {
 
@@ -30,8 +36,7 @@ public class RegisterActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
 
-        MaterialToolbar toolbar = findViewById(R.id.toolbar);
-        toolbar.setNavigationOnClickListener(v -> finish());
+        // Pas de flèche retour : le lien « Se connecter » en bas ramène déjà à la connexion
 
         tilPrenom = findViewById(R.id.tilPrenom);
         tilNom = findViewById(R.id.tilNom);
@@ -53,6 +58,7 @@ public class RegisterActivity extends AppCompatActivity {
         userDAO = new UserDAO(this);
 
         btnCreate.setOnClickListener(v -> register());
+        setupStrengthMeter();
         etConfirm.setOnEditorActionListener((v, actionId, event) -> {
             if (actionId == EditorInfo.IME_ACTION_DONE) {
                 register();
@@ -77,23 +83,30 @@ public class RegisterActivity extends AppCompatActivity {
         if (prenom.isEmpty()) {
             tilPrenom.setError(getString(R.string.error_required));
             firstError = etPrenom;
+        } else if (!Validator.isValidName(prenom)) {
+            tilPrenom.setError(getString(R.string.error_name_invalid));
+            firstError = etPrenom;
         }
         if (nom.isEmpty()) {
             tilNom.setError(getString(R.string.error_required));
+            if (firstError == null) firstError = etNom;
+        } else if (!Validator.isValidName(nom)) {
+            tilNom.setError(getString(R.string.error_name_invalid));
             if (firstError == null) firstError = etNom;
         }
         if (email.isEmpty()) {
             tilEmail.setError(getString(R.string.error_required));
             if (firstError == null) firstError = etEmail;
-        } else if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+        } else if (!Validator.isValidEmail(email)) {
             tilEmail.setError(getString(R.string.error_email_invalid));
             if (firstError == null) firstError = etEmail;
         } else if (userDAO.emailExists(email)) {
             tilEmail.setError(getString(R.string.error_email_used));
             if (firstError == null) firstError = etEmail;
         }
-        if (password.length() < 6) {
-            tilPassword.setError(getString(R.string.error_password_short));
+        // TP 8 : mot de passe d'au moins 8 caractères avec lettres ET chiffres
+        if (!Validator.isStrongEnough(password)) {
+            tilPassword.setError(getString(R.string.error_password_weak));
             if (firstError == null) firstError = etPassword;
         }
         if (!confirm.equals(password)) {
@@ -117,5 +130,31 @@ public class RegisterActivity extends AppCompatActivity {
         } else {
             Toast.makeText(this, R.string.error_register, Toast.LENGTH_SHORT).show();
         }
+    }
+
+    /** Indicateur de robustesse du mot de passe, mis à jour à chaque lettre tapée. */
+    private void setupStrengthMeter() {
+        LinearProgressIndicator bar = findViewById(R.id.progressPasswordStrength);
+        TextView label = findViewById(R.id.tvPasswordStrength);
+        int[] labels = {R.string.strength_weak, R.string.strength_fair, R.string.strength_good, R.string.strength_strong};
+        int[] colors = {R.color.sh_priority_high, R.color.sh_priority_medium, R.color.sh_status_progress, R.color.sh_status_done};
+
+        etPassword.addTextChangedListener(new TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void onTextChanged(CharSequence s, int a, int b, int c) {}
+            @Override public void afterTextChanged(Editable s) {
+                String pwd = s.toString();
+                boolean empty = pwd.isEmpty();
+                bar.setVisibility(empty ? View.GONE : View.VISIBLE);
+                label.setVisibility(empty ? View.GONE : View.VISIBLE);
+                if (empty) return;
+                int level = Validator.passwordStrength(pwd);
+                int color = ContextCompat.getColor(RegisterActivity.this, colors[level]);
+                bar.setProgressCompat((level + 1) * 25, true);
+                bar.setIndicatorColor(color);
+                label.setText(getString(R.string.password_strength_label, getString(labels[level])));
+                label.setTextColor(color);
+            }
+        });
     }
 }

@@ -1,5 +1,6 @@
 package tn.isims.studenthubtn.tp.studenthub;
 
+import tn.isims.studenthubtn.tp.studenthub.utils.BottomNav;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -33,6 +34,8 @@ public class AddSubjectActivity extends AppCompatActivity {
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        // Barre du bas : l'onglet parent est en évidence et ramène à sa liste
+        BottomNav.setupChild(this, R.id.nav_subjects);
 
         MaterialButton btnAdd = findViewById(R.id.btnAdd);
         btnAdd.setOnClickListener(v -> addSubject());

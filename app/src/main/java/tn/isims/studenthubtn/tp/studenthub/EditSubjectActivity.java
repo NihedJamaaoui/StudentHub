@@ -1,5 +1,6 @@
 package tn.isims.studenthubtn.tp.studenthub;
 
+import tn.isims.studenthubtn.tp.studenthub.utils.BottomNav;
 import android.os.Bundle;
 import android.widget.Toast;
 
@@ -12,6 +13,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import tn.isims.studenthubtn.tp.studenthub.dao.SubjectDAO;
 import tn.isims.studenthubtn.tp.studenthub.model.Subject;
+import tn.isims.studenthubtn.tp.studenthub.utils.SessionManager;
 import tn.isims.studenthubtn.tp.studenthub.utils.SubjectForm;
 import tn.isims.studenthubtn.tp.studenthub.utils.UiUtils;
 
@@ -27,7 +29,8 @@ public class EditSubjectActivity extends AppCompatActivity {
         setContentView(R.layout.activity_edit_subject);
 
         dao = new SubjectDAO(this);
-        subject = dao.findById(getIntent().getIntExtra("subject_id", -1));
+        subject = dao.findById(getIntent().getIntExtra("subject_id", -1),
+                new SessionManager(this).getUserId());
         if (subject == null) { finish(); return; }
 
         // Le formulaire est pre-rempli avec les informations actuelles
@@ -36,6 +39,8 @@ public class EditSubjectActivity extends AppCompatActivity {
 
         MaterialToolbar toolbar = findViewById(R.id.toolbar);
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
+        // Barre du bas : l'onglet parent est en évidence et ramène à sa liste
+        BottomNav.setupChild(this, R.id.nav_subjects);
 
         MaterialButton btnSave = findViewById(R.id.btnEdit);
         btnSave.setOnClickListener(v -> save());

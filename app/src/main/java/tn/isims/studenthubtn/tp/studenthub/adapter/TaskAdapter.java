@@ -97,7 +97,10 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.VH> {
         h.card.setStrokeWidth(overdue ? ctx.getResources().getDimensionPixelSize(R.dimen.task_overdue_stroke) : 0);
         h.card.setStrokeColor(ContextCompat.getColor(ctx, R.color.sh_error));
 
-        h.itemView.setContentDescription(t.getTitle() + ", " + t.getSubjectName() + ", "
+        // Accessibilité (TP 8, v2.1) : le retard n'est plus signalé seulement par la couleur rouge,
+        // le lecteur d'écran l'annonce aussi en premier
+        h.itemView.setContentDescription((overdue ? ctx.getString(R.string.task_overdue_badge) + ", " : "")
+                + t.getTitle() + ", " + t.getSubjectName() + ", "
                 + TaskUi.formatDate(ctx, t.getDueDate()) + ", "
                 + TaskUi.priorityLabel(ctx, t.getPriority()) + ", " + TaskUi.statusLabel(ctx, t.getStatus()));
         h.itemView.setOnClickListener(v -> listener.onClick(t));
